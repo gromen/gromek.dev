@@ -117,7 +117,8 @@
     "contact": "Kontakt",
     "home": "Start",
     "portfolio": "Portfolio",
-    "services": "Usługi"
+    "services": "Usługi",
+    "training": "Trening"
   },
   "portfolio": {
     "agencyHighlights": "Najważniejsze projekty agencyjne obejmują współpracę z markami takimi jak:",
@@ -223,5 +224,111 @@
       "TypeScript",
       "Node.js"
     ]
+  },
+  "training": {
+    "metaTitle": "Trener personalny Ostrów Mazowiecka - Marcin | gromek.dev",
+    "metaDescription": "Certyfikowany trener personalny i instruktor siłowni w Ostrowi Mazowieckiej. Treningi 1:1, w małych grupach i plany online. Bezpłatna konsultacja na start.",
+    "title": "Trening personalny - Ostrów Mazowiecka",
+    "lead": "Certyfikowany trener personalny i instruktor siłowni. Pomagam zacząć trenować bezpiecznie, poprawić technikę i osiągnąć cel - od redukcji po budowanie siły.",
+    "cta": "Umów bezpłatną konsultację",
+    "about": {
+      "heading": "O mnie",
+      "paragraphs": [
+        "Nazywam się Marcin. Jestem certyfikowanym trenerem personalnym i instruktorem siłowni. Treningi prowadzę na siłowni w Ostrowi Mazowieckiej oraz online.",
+        "Każdą współpracę zaczynam od rozmowy: pytam o cel, doświadczenie treningowe, styl życia i ewentualne dolegliwości. Na tej podstawie układam plan, który da się realnie wpasować w Twój tydzień."
+      ],
+      "qualificationsHeading": "Kwalifikacje",
+      "qualifications": [
+        "Certyfikowany trener personalny",
+        "Certyfikowany instruktor siłowni"
+      ]
+    },
+    "offer": {
+      "heading": "Oferta i cennik",
+      "items": [
+        {
+          "title": "Trening personalny 1:1",
+          "description": "Trening na siłowni w Ostrowi Mazowieckiej, w pełni dopasowany do Ciebie. Nauka techniki, kontrola obciążeń, plan na kolejne tygodnie.",
+          "price": "140 zł / 60 min"
+        },
+        {
+          "title": "Trening w małej grupie (2-3 osoby)",
+          "description": "Trening z partnerem lub znajomymi - ta sama opieka trenera, niższy koszt na osobę.",
+          "price": "Cena ustalana indywidualnie"
+        },
+        {
+          "title": "Plan treningowy online",
+          "description": "Indywidualny plan treningowy przygotowany po wywiadzie. Zawiera ćwiczenia, serie, powtórzenia i zasady progresji obciążeń.",
+          "price": "Cena ustalana indywidualnie"
+        },
+        {
+          "title": "Konsultacja wideo",
+          "description": "Rozmowa online: omówienie celu, aktualnych treningów i kolejnych kroków.",
+          "price": "Cena ustalana indywidualnie"
+        },
+        {
+          "title": "Bezpłatna konsultacja na start",
+          "description": "Przed pierwszym treningiem rozmawiamy o Twoim celu, doświadczeniu i zdrowiu. Bez zobowiązań.",
+          "price": "0 zł"
+        }
+      ]
+    },
+    "audience": {
+      "heading": "Dla kogo",
+      "items": [
+        {
+          "title": "Początkujący",
+          "description": "Chcesz zacząć chodzić na siłownię, ale nie wiesz, od czego zacząć, i boisz się kontuzji."
+        },
+        {
+          "title": "Redukcja i sylwetka",
+          "description": "Chcesz schudnąć, poprawić wygląd i samopoczucie."
+        },
+        {
+          "title": "Siła i technika",
+          "description": "Trenujesz, ale chcesz ćwiczyć poprawnie i robić postępy w ćwiczeniach takich jak squat, deadlift czy bench press."
+        }
+      ]
+    },
+    "process": {
+      "heading": "Jak wygląda współpraca",
+      "steps": [
+        {
+          "title": "Bezpłatna konsultacja",
+          "description": "Poznajemy się, ustalamy cel i możliwości."
+        },
+        {
+          "title": "Wywiad i plan",
+          "description": "Zbieram informacje o zdrowiu, doświadczeniu i dostępnym czasie, wyznaczamy cele krótko- i długoterminowe."
+        },
+        {
+          "title": "Treningi",
+          "description": "Pracujemy nad techniką i stopniowo zwiększamy obciążenia."
+        },
+        {
+          "title": "Kontrola postępów",
+          "description": "Regularnie sprawdzamy efekty i w razie potrzeby zmieniamy plan."
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Najczęstsze pytania",
+      "items": [
+        {
+          "question": "Nigdy nie ćwiczyłem/am. Czy to dla mnie?",
+          "answer": "Tak. Plan dopasowuję do aktualnych możliwości, a pierwsze treningi skupiają się na nauce techniki."
+        },
+        {
+          "question": "Co jeśli coś mnie boli albo mam kontuzję?",
+          "answer": "Powiedz o tym na konsultacji. Przy problemach zdrowotnych poproszę o zgodę lekarza lub fizjoterapeuty i dostosuję ćwiczenia."
+        },
+        {
+          "question": "Czy mogę trenować online, jeśli nie mieszkam w Ostrowi Mazowieckiej?",
+          "answer": "Tak - plan treningowy online i konsultacja wideo są dostępne niezależnie od miejsca zamieszkania."
+        }
+      ]
+    },
+    "ctaHeading": "Zacznij od bezpłatnej konsultacji",
+    "ctaText": "Porozmawiamy o Twoim celu, doświadczeniu i zdrowiu. Bez zobowiązań."
   }
 }

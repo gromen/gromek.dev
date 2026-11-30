@@ -1,0 +1,220 @@
+---
+import type { Locale } from '../i18n/utils';
+import { getTranslations, getLocalizedPath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale).training;
+const contactHref = getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact');
+
+const svg = (inner: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+
+const checkIcon = svg('<polyline points="20 6 9 17 4 12"/>');
+
+const offerIcons = [
+  /* 1:1 - user */
+  svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  /* small group - users */
+  svg('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  /* online plan - clipboard */
+  svg('<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>'),
+  /* video consultation - video camera */
+  svg('<path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.723v6.554a1 1 0 0 1-1.447.894L15 14"/><rect x="3" y="8" width="12" height="8" rx="2"/>'),
+  /* free consultation - message */
+  svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+];
+
+const audienceIcons = [
+  /* beginners - flag/start */
+  svg('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>'),
+  /* fat loss / physique - activity */
+  svg('<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'),
+  /* strength / technique - trending up */
+  svg('<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'),
+];
+
+const ctaClass =
+  'inline-block bg-primary hover:bg-primary/90 hover:scale-105 text-background font-semibold px-8 py-3 rounded-xl transition-transform duration-200';
+---
+
+
+  <!-- Hero -->
+  <header class="mb-16">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-text mb-4">
+      {t.title}
+    </h1>
+    <p class="text-lg md:text-xl text-text/70 max-w-3xl mb-8">
+      {t.lead}
+    </p>
+    <a href={contactHref} class={ctaClass}>
+      {t.cta}
+    </a>
+  </header>
+
+  <!-- About -->
+  <section class="mb-16" aria-labelledby="training-about">
+    <h2 id="training-about" class="text-2xl md:text-3xl font-bold text-text mb-6">
+      {t.about.heading}
+    </h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 flex flex-col gap-4 text-text/70 leading-relaxed">
+        {t.about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="bg-background rounded-2xl p-6 shadow-sm border border-text/10">
+        <h3 class="text-lg font-semibold text-text mb-4">
+          {t.about.qualificationsHeading}
+        </h3>
+        <ul class="flex flex-col gap-3">
+          {t.about.qualifications.map((q) => (
+            <li class="flex items-center gap-3 text-text">
+              <span class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 [&_svg]:w-4 [&_svg]:h-4">
+                <Fragment set:html={checkIcon} />
+              </span>
+              {q}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer and pricing -->
+  <section class="mb-16" aria-labelledby="training-offer">
+    <h2 id="training-offer" class="text-2xl md:text-3xl font-bold text-text mb-6">
+      {t.offer.heading}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {t.offer.items.map((item, index) => (
+        <article class="bg-background rounded-2xl p-6 shadow-sm border border-text/10 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <Fragment set:html={offerIcons[index]} />
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-text mb-2">
+              {item.title}
+            </h3>
+            <p class="text-text/70 text-sm leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+          <p class="text-primary font-bold text-lg pt-4 border-t border-text/10">
+            {item.price}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Audience -->
+  <section class="mb-16" aria-labelledby="training-audience">
+    <h2 id="training-audience" class="text-2xl md:text-3xl font-bold text-text mb-6">
+      {t.audience.heading}
+    </h2>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {t.audience.items.map((item, index) => (
+        <li class="bg-background rounded-2xl p-6 shadow-sm border border-text/10 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <Fragment set:html={audienceIcons[index]} />
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-text mb-2">
+              {item.title}
+            </h3>
+            <p class="text-text/70 text-sm leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Process -->
+  <section class="mb-16" aria-labelledby="training-process">
+    <h2 id="training-process" class="text-2xl md:text-3xl font-bold text-text mb-6">
+      {t.process.heading}
+    </h2>
+    <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {t.process.steps.map((step, index) => (
+        <li class="bg-background rounded-2xl p-6 shadow-sm border border-text/10 flex flex-col gap-4">
+          <span
+            class="w-12 h-12 rounded-full bg-primary text-background flex items-center justify-center shrink-0 text-lg font-bold"
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+          <div>
+            <h3 class="text-lg font-semibold text-text mb-2">
+              {step.title}
+            </h3>
+            <p class="text-text/70 text-sm leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mb-16" aria-labelledby="training-faq">
+    <h2 id="training-faq" class="text-2xl md:text-3xl font-bold text-text mb-6">
+      {t.faq.heading}
+    </h2>
+    <div class="flex flex-col gap-4 max-w-3xl">
+      {t.faq.items.map((item) => (
+        <details class="faq group bg-background rounded-2xl border border-text/10 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer p-6 font-semibold text-text rounded-2xl hover:bg-text/5 transition-colors duration-150">
+            {item.question}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <p class="px-6 pb-6 text-text/70 leading-relaxed">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="text-center py-12 px-4 bg-text/5 rounded-2xl">
+    <h2 class="text-2xl md:text-3xl font-bold text-text mb-4">
+      {t.ctaHeading}
+    </h2>
+    <p class="text-text/70 mb-6 max-w-2xl mx-auto">
+      {t.ctaText}
+    </p>
+    <a href={contactHref} class={ctaClass}>
+      {t.cta}
+    </a>
+  </section>
+
+<style>
+  .faq {
+    & summary {
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+</style>

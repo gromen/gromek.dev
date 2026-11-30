@@ -23,6 +23,8 @@ const pathMap: Record<string, string> = {
   '/en/contact': '/kontakt',
   '/uslugi': '/services',
   '/en/services': '/uslugi',
+  '/trening-personalny': '/personal-training',
+  '/en/personal-training': '/trening-personalny',
 };
 
 const switchPath = pathMap[currentPath] || '/';
@@ -32,6 +34,7 @@ const navItems = [
   { href: getLocalizedPath(locale, '/'), label: t.nav.home },
   { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/uslugi' : '/services'), label: t.nav.services },
+  { href: getLocalizedPath(locale, locale === 'pl' ? '/trening-personalny' : '/personal-training'), label: t.nav.training },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact'), label: t.nav.contact },
 ];
 ---
@@ -164,10 +167,15 @@ const navItems = [
   }
 
   /* Stagger links */
-  #mobile-menu:not(.hidden) a:nth-child(1) { animation: fade-up 0.25s ease-out 0.05s both; }
-  #mobile-menu:not(.hidden) a:nth-child(2) { animation: fade-up 0.25s ease-out 0.10s both; }
-  #mobile-menu:not(.hidden) a:nth-child(3) { animation: fade-up 0.25s ease-out 0.15s both; }
-  #mobile-menu:not(.hidden) a:nth-child(4) { animation: fade-up 0.25s ease-out 0.20s both; }
+  #mobile-menu:not(.hidden) a {
+    animation: fade-up 0.25s ease-out both;
+
+    &:nth-child(1) { animation-delay: 0.05s; }
+    &:nth-child(2) { animation-delay: 0.10s; }
+    &:nth-child(3) { animation-delay: 0.15s; }
+    &:nth-child(4) { animation-delay: 0.20s; }
+    &:nth-child(5) { animation-delay: 0.25s; }
+  }
 
   @keyframes menu-slide {
     from { opacity: 0; transform: translateY(-6px); }

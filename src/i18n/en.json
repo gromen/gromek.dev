@@ -117,7 +117,8 @@
     "contact": "Contact",
     "home": "Home",
     "portfolio": "Portfolio",
-    "services": "Services"
+    "services": "Services",
+    "training": "Training"
   },
   "portfolio": {
     "agencyHighlights": "Key agency projects include collaborations with brands such as:",
@@ -223,5 +224,111 @@
       "TypeScript",
       "Node.js"
     ]
+  },
+  "training": {
+    "metaTitle": "Personal Trainer Ostrów Mazowiecka - Marcin | gromek.dev",
+    "metaDescription": "Certified personal trainer and gym instructor in Ostrów Mazowiecka. 1:1 sessions, small-group training and online plans. Free consultation to get started.",
+    "title": "Personal training - Ostrów Mazowiecka",
+    "lead": "Certified personal trainer and gym instructor. I help you start training safely, improve your technique and reach your goal - from fat loss to building strength.",
+    "cta": "Book a free consultation",
+    "about": {
+      "heading": "About me",
+      "paragraphs": [
+        "My name is Marcin. I am a certified personal trainer and gym instructor. I coach at a gym in Ostrów Mazowiecka and online.",
+        "Every collaboration starts with a conversation: I ask about your goal, training experience, lifestyle and any aches or injuries. Based on that, I build a plan that realistically fits into your week."
+      ],
+      "qualificationsHeading": "Qualifications",
+      "qualifications": [
+        "Certified personal trainer",
+        "Certified gym instructor"
+      ]
+    },
+    "offer": {
+      "heading": "Services and pricing",
+      "items": [
+        {
+          "title": "1:1 personal training",
+          "description": "A session at the gym in Ostrów Mazowiecka, fully tailored to you. Technique coaching, load management and a plan for the weeks ahead.",
+          "price": "140 PLN / 60 min"
+        },
+        {
+          "title": "Small-group training (2-3 people)",
+          "description": "Train with a partner or friends - the same coaching attention at a lower cost per person.",
+          "price": "Price on request"
+        },
+        {
+          "title": "Online training plan",
+          "description": "A personalised training plan prepared after an initial interview. It includes exercises, sets, reps and progression guidelines.",
+          "price": "Price on request"
+        },
+        {
+          "title": "Video consultation",
+          "description": "An online call to discuss your goal, your current training and the next steps.",
+          "price": "Price on request"
+        },
+        {
+          "title": "Free starter consultation",
+          "description": "Before the first session we talk about your goal, experience and health. No strings attached.",
+          "price": "Free"
+        }
+      ]
+    },
+    "audience": {
+      "heading": "Who it is for",
+      "items": [
+        {
+          "title": "Beginners",
+          "description": "You want to start going to the gym, but you do not know where to begin and you are worried about getting injured."
+        },
+        {
+          "title": "Fat loss and physique",
+          "description": "You want to lose weight, look better and feel better."
+        },
+        {
+          "title": "Strength and technique",
+          "description": "You already train, but you want to move correctly and make progress in lifts such as the squat, deadlift and bench press."
+        }
+      ]
+    },
+    "process": {
+      "heading": "How we work together",
+      "steps": [
+        {
+          "title": "Free consultation",
+          "description": "We get to know each other and set your goal and what is realistic."
+        },
+        {
+          "title": "Interview and plan",
+          "description": "I gather information about your health, experience and available time, and we set short- and long-term goals."
+        },
+        {
+          "title": "Training sessions",
+          "description": "We work on technique and gradually increase the load."
+        },
+        {
+          "title": "Progress checks",
+          "description": "We regularly review your results and adjust the plan when needed."
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": [
+        {
+          "question": "I have never trained before. Is this for me?",
+          "answer": "Yes. I tailor the plan to your current abilities, and the first sessions focus on learning technique."
+        },
+        {
+          "question": "What if something hurts or I have an injury?",
+          "answer": "Tell me about it during the consultation. If you have health issues, I will ask for clearance from your doctor or physiotherapist and adapt the exercises."
+        },
+        {
+          "question": "Can I train online if I do not live in Ostrów Mazowiecka?",
+          "answer": "Yes - the online training plan and the video consultation are available wherever you live."
+        }
+      ]
+    },
+    "ctaHeading": "Start with a free consultation",
+    "ctaText": "We will talk about your goal, experience and health. No strings attached."
   }
 }

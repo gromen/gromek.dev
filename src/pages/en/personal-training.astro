@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import TrainingContent from '../../components/TrainingContent.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const t = getTranslations('en');
+---
+
+<BaseLayout title={t.training.metaTitle} description={t.training.metaDescription} locale="en">
+  <Navigation locale="en" currentPath="/en/personal-training" />
+  <main id="main-content" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <TrainingContent locale="en" />
+  </main>
+  <Footer locale="en" />
+</BaseLayout>
