@@ -28,7 +28,7 @@ const t = getTranslations('pl');
 
       <!-- About Section -->
       <section class="py-16 bg-text/5">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-container [&>*]:max-w-4xl">
           <h2 class="text-3xl font-bold mb-6">{t.about.heading}</h2>
           <p class="text-xl text-text/70 font-semibold mb-4">
             {t.about.experience}
@@ -41,7 +41,7 @@ const t = getTranslations('pl');
 
       <!-- Tech Stack Section -->
       <section class="py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-container [&>*]:max-w-4xl">
           <h2 class="text-3xl font-bold mb-8">{t.techStack.heading}</h2>
           <div class="flex flex-wrap gap-3">
             {t.techStack.skills.map((skill: string) => (
@@ -53,7 +53,7 @@ const t = getTranslations('pl');
 
       <!-- Featured Projects Section -->
       <section class="py-16 bg-text/5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-container">
           <h2 class="text-3xl font-bold mb-8">{t.projects.heading}</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {t.projects.highlights.map((project: any) => (
@@ -103,7 +103,7 @@ const t = getTranslations('pl');
 
       <!-- CTA Section -->
       <section class="py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="site-container text-center [&>*]:mx-auto [&>*]:max-w-4xl">
           <h2 class="text-3xl font-bold mb-4">{t.cta.heading}</h2>
           <p class="text-xl text-text/60 mb-8">
             {t.cta.description}
