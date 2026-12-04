@@ -2,7 +2,7 @@
 title: "Coś więcej niż pasja"
 description: "Interaktywne portfolio kolekcji 86 meczowych koszulek Wisły Kraków. Astro z animacjami sterowanymi scrollem, płynnymi przejściami między stronami (View Transitions) i prawdziwymi zdjęciami koszulek wycinanymi z tła lokalnie przez AI. Hosting na Cloudflare Workers."
 descriptionEn: "Interactive portfolio of a collection of 86 Wisła Kraków match-worn shirts. Astro with scroll-driven animations, smooth cross-page View Transitions and real shirt photos with backgrounds removed locally by AI. Hosted on Cloudflare Workers."
-url: "https://cos-wiecej-niz-pasja.gromson101.workers.dev"
+url: "https://coswiecejnizpasja.pl"
 technologies: ["Astro", "TypeScript", "View Transitions", "CSS Scroll-driven Animations", "Cloudflare Workers"]
 image: "/images/projects/cos-wiecej-niz-pasja-desktop.webp"
 category: "independent"
