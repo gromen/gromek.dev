@@ -7,7 +7,7 @@ technologies: ["Astro", "TypeScript", "View Transitions", "CSS Scroll-driven Ani
 image: "/images/projects/cos-wiecej-niz-pasja-desktop.webp"
 category: "independent"
 featured: false
-wip: true
+wip: false
 order: -9
 ---
 
