@@ -39,6 +39,17 @@ const audienceIcons = [
 
 const ctaClass =
   'inline-block bg-primary hover:bg-primary/90 hover:scale-105 text-background font-semibold px-8 py-3 rounded-xl transition-transform duration-200';
+
+const instagram = {
+  href: 'https://www.instagram.com/gromek.trener/',
+  handle: '@gromek.trener',
+  newTab: locale === 'pl' ? '(otwiera się w nowej karcie)' : '(opens in a new tab)',
+};
+const instagramClass =
+  'inline-flex items-center gap-2 border border-text/20 hover:border-text/40 hover:bg-text/5 text-text font-semibold px-6 py-3 rounded-xl transition-colors duration-200';
+const instagramIcon = svg(
+  '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>'
+);
 ---
 
 
@@ -50,9 +61,22 @@ const ctaClass =
     <p class="text-lg md:text-xl text-text/70 max-w-3xl mb-8">
       {t.lead}
     </p>
-    <a href={contactHref} class={ctaClass}>
-      {t.cta}
-    </a>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+      <a href={contactHref} class={ctaClass}>
+        {t.cta}
+      </a>
+      <a
+        href={instagram.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={instagramClass}
+        data-cta="training-instagram-hero"
+      >
+        <span class="size-5 [&>svg]:size-5" set:html={instagramIcon} />
+        <span><span class="sr-only">Instagram: </span>{instagram.handle}</span>
+        <span class="sr-only">{instagram.newTab}</span>
+      </a>
+    </div>
   </header>
 
   <!-- About -->
@@ -202,9 +226,22 @@ const ctaClass =
     <p class="text-text/70 mb-6 max-w-2xl mx-auto">
       {t.ctaText}
     </p>
-    <a href={contactHref} class={ctaClass}>
-      {t.cta}
-    </a>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href={contactHref} class={ctaClass}>
+        {t.cta}
+      </a>
+      <a
+        href={instagram.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={instagramClass}
+        data-cta="training-instagram-final"
+      >
+        <span class="size-5 [&>svg]:size-5" set:html={instagramIcon} />
+        <span><span class="sr-only">Instagram: </span>{instagram.handle}</span>
+        <span class="sr-only">{instagram.newTab}</span>
+      </a>
+    </div>
   </section>
 
 <style>
