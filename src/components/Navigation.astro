@@ -23,8 +23,6 @@ const pathMap: Record<string, string> = {
   '/en/contact': '/kontakt',
   '/uslugi': '/services',
   '/en/services': '/uslugi',
-  '/trening-personalny': '/personal-training',
-  '/en/personal-training': '/trening-personalny',
 };
 
 const switchPath = pathMap[currentPath] || '/';
@@ -34,7 +32,6 @@ const navItems = [
   { href: getLocalizedPath(locale, '/'), label: t.nav.home },
   { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/uslugi' : '/services'), label: t.nav.services },
-  { href: getLocalizedPath(locale, locale === 'pl' ? '/trening-personalny' : '/personal-training'), label: t.nav.training },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact'), label: t.nav.contact },
 ];
 ---
