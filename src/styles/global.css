@@ -101,25 +101,25 @@ body {
   background-attachment: fixed;
 }
 
-/* Gradient headings */
-h1 {
-  background-image: linear-gradient(
-    135deg,
-    oklch(var(--primary)) 0%,
-    oklch(var(--secondary)) 50%,
-    oklch(var(--accent)) 75%,
-    oklch(var(--primary)) 100%
-  );
-  background-size: 250% 250%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+/* Gradient headings — in base layer so utilities (e.g. animate-fade-up) can override */
+@layer base {
   h1 {
-    animation: gradient-shift 8s ease infinite;
+    background-image: linear-gradient(
+      135deg,
+      oklch(var(--primary)) 0%,
+      oklch(var(--secondary)) 50%,
+      oklch(var(--accent)) 75%,
+      oklch(var(--primary)) 100%
+    );
+    background-size: 250% 250%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: gradient-shift 8s ease infinite;
+    }
   }
 }
 

@@ -1,8 +1,16 @@
 {
+  "common": {
+    "newTab": "opens in a new tab",
+    "skipLink": "Skip to main content"
+  },
   "about": {
-    "description": "Frontend developer with a passion for building fast, responsive, and user-friendly web applications. I specialize in the React ecosystem and e-commerce platforms like Shopify and WordPress.",
-    "experience": "10+ years of experience in e-commerce & web development",
-    "heading": "About me"
+    "heading": "Who I am",
+    "paragraphs": [
+      "I have been building websites and online stores for over ten years. I started in agencies, working on projects for brands such as Avon, Bank Pekao and Emirates NBD, and at Wunderman Thompson I learned what work on large projects looks like.",
+      "Today I mostly help local businesses and shops that want to be found on Google and sell online. I know how much depends on speed, because a slow site is a customer closing the tab.",
+      "I look after how fast the site feels on a phone, the SEO basics and making sure visitors know what to do next: call or order.",
+      "I work directly with you, with no middlemen and no passing the job from hand to hand. I live in Ostrów Mazowiecka and work remotely with clients across Poland."
+    ]
   },
   "contact": {
     "description": "Have a question or want to discuss a project? Contact me directly or fill out the contact form.",
@@ -32,16 +40,18 @@
     }
   },
   "cta": {
-    "button": "Contact me",
-    "description": "Get in touch to discuss your project",
-    "heading": "Interested in working together?"
+    "heading": "Let's talk about your project",
+    "description": "Book a free 20-minute consultation. Tell me about your business and I will tell you what makes sense, roughly what it costs and where to start. No strings attached.",
+    "button": "Free consultation",
+    "phoneLead": "Prefer to call?",
+    "phoneLabel": "Call: +48 666 211 109"
   },
   "experience": {
     "heading": "Experience",
     "timeline": [
       {
         "company": "Freelance",
-        "description": "Freelance projects for e-commerce clients. Implementing UI/UX solutions with Astrojs, Shopify, WordPress, JavaScript, HTML, CSS3.",
+        "description": "Freelance projects for e-commerce clients. Implementing UI/UX solutions with Astro, Shopify, WordPress, JavaScript, HTML, CSS3.",
         "period": "2026–present",
         "role": "Frontend Developer"
       },
@@ -95,7 +105,7 @@
       },
       {
         "company": "Efigence",
-        "description": "Delivering projects for major brands (Bank Pekao S.A., PLAY, Emirates NBD — Dubai business trip). Building websites with HTML5, CSS3, Sass, JavaScript, jQuery, Foundation, Gulp.js.",
+        "description": "Delivering projects for major brands (Bank Pekao S.A., PLAY, Emirates NBD). Building websites with HTML5, CSS3, Sass, JavaScript, jQuery, Foundation, Gulp.js.",
         "period": "2016–2018",
         "role": "Frontend Developer"
       }
@@ -108,10 +118,16 @@
     "address": "Ostrów Mazowiecka, Poland"
   },
   "hero": {
-    "cta": "View portfolio",
+    "eyebrow": "Ostrów Mazowiecka · remote across Poland",
     "name": "Marcin Gromek",
-    "subtitle": "Specializing in Shopify, WordPress, React, Vue.js",
-    "title": "Frontend Developer"
+    "title": "Websites, online stores and automations that save time and win customers",
+    "subtitle": "Marcin Gromek. For over 10 years I have been building websites and online stores, today mostly for local businesses. I explain everything in plain language, no jargon.",
+    "ctaPrimary": "Free consultation",
+    "ctaSecondary": "See my work",
+    "call": "Call: +48 666 211 109",
+    "whatsapp": "Message on WhatsApp",
+    "contactLabel": "Quick contact",
+    "portraitAlt": "Marcin Gromek, website and online store developer"
   },
   "nav": {
     "contact": "Contact",
@@ -121,6 +137,7 @@
     "training": "Training"
   },
   "portfolio": {
+    "projectsHeading": "All projects",
     "agencyHighlights": "Key agency projects include collaborations with brands such as:",
     "agencyProjects": "Agency Projects",
     "description": "Selected projects from over 10 years of experience in e-commerce and web development",
@@ -130,90 +147,101 @@
     "viewProject": "View project",
     "wip": "In progress"
   },
-  "projects": {
-    "heading": "Featured projects",
-    "highlights": [
+  "trust": {
+    "lead": "I have worked on projects for brands including:",
+    "brands": [
+      "Avon",
+      "Bank Pekao",
+      "Emirates NBD",
+      "PLAY",
+      "Tatuum",
+      "Marilyn",
+      "Cosmedica"
+    ]
+  },
+  "process": {
+    "heading": "How I work",
+    "steps": [
       {
-        "description": "Business card website for a barber — modern design with video reels section, delayed cookie consent for LCP optimization, GTM/GA4 integration, and dark mode.",
-        "tags": ["Astro", "Tailwind CSS", "Google Tag Manager", "GA4"],
-        "title": "Parys Saint-Barber"
+        "title": "Conversation",
+        "text": "I learn about your business and goals. The first consultation is free."
       },
       {
-        "description": "Company website for an earthworks and pond excavation specialist. Modern, minimalist design with project gallery and responsive layout.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "Gravaris"
+        "title": "Proposal and quote",
+        "text": "You get a clear plan, a timeline and a clear quote before we start."
       },
       {
-        "description": "Company website for an earthworks and hydrotechnical contractor with 15+ years of experience. Elegant dark design with a portfolio of 23 completed projects.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "XKOP"
+        "title": "Build",
+        "text": "I build the site or store and show progress along the way so you can see it as it happens and react early."
       },
       {
-        "description": "E-commerce store for ergonomic desks and accessories. Custom features: video gallery on PDP, product configurator, advanced 3D presentation.",
-        "tags": ["Shopify", "Liquid", "JavaScript", "CSS3"],
-        "title": "Desky"
+        "title": "Support after launch",
+        "text": "After launch I am still around: tweaks, questions and further development."
       }
-    ],
+    ]
+  },
+  "projects": {
+    "heading": "Selected work",
     "viewAll": "View all projects"
   },
   "services": {
-    "cta": "Get in touch",
-    "ctaHeading": "Interested?",
-    "description": "I build websites and online stores — from simple landing pages to full-scale web applications. I also specialise in page speed optimisation and Core Web Vitals.",
-    "items": [
+    "title": "Services",
+    "seoTitle": "Services: websites, stores, automation — Ostrów Mazowiecka",
+    "description": "Websites, online stores, business automation, marketing and graphics for businesses in Ostrów Mazowiecka and nearby. Custom quotes.",
+    "intro": "Three packages for business owners. You tell me what you want to achieve, and I pick the right solution and give you a quote tailored to your situation.",
+    "forLabel": "Who it's for",
+    "includesLabel": "What's included",
+    "priceNote": "Custom quote",
+    "packages": [
       {
-        "description": "Business websites, blogs, and online stores. Theme customisation, troubleshooting, and speeding up slow WordPress installs. References: nellijewels.com.",
-        "title": "WordPress / WooCommerce"
+        "id": "web",
+        "title": "Website or online store",
+        "headline": "A site that looks good on a phone and makes it easy for customers to contact you.",
+        "forWhom": "For service businesses, tradespeople, shops and brands that want to be found on Google and look professional on a phone.",
+        "includes": [
+          "Business sites in Astro – lightweight and easy to maintain",
+          "Sites and stores on WordPress / WooCommerce: new builds, theme fixes, improving the speed of existing sites",
+          "Shopify stores with a custom theme, payments, couriers and Baselinker integration",
+          "Web apps in React, Next.js and Vue.js",
+          "Page speed on mobile (Core Web Vitals) and basic SEO – on any platform"
+        ]
       },
       {
-        "description": "Professional stores with custom themes, payment and courier integrations, Baselinker. References: theeight.pl, Desky.com, WojanShop.pl, MIIOR7.com, Bellman Espresso.",
-        "title": "Shopify"
+        "id": "automations",
+        "title": "Business automation",
+        "badge": "New",
+        "headline": "Less manual work, fewer lost customers.",
+        "forWhom": "For local businesses in Ostrów Mazowiecka and nearby: clinics, salons, workshops, service providers and shops that lose time on phone calls, reminders and paperwork.",
+        "includes": [
+          "Example: a customer books an appointment online in the evening, gets an SMS reminder the day before, and you stop taking phone calls about the date.",
+          "Online booking with SMS and e-mail reminders and calendar sync – fewer customers who do not show up for their appointment",
+          "Form enquiries and missed calls do not get lost: the customer gets an automatic reply, you get a notification, and the contact lands in a Google Sheet or a customer management tool (CRM)",
+          "Automatic Google review request after a customer's visit",
+          "Quotes, offers and documents generated from a form without retyping data by hand"
+        ],
+        "note": "I tailor these solutions to local businesses – we start with a conversation about what eats most of your time."
       },
       {
-        "description": "Modern web applications. Projects for Bank Pekao S.A., Emirates NBD, PLAY operator (React), Marilyn, Tatuum, Cosmedica, Mastivo brands (Vue.js).",
-        "title": "React / Next.js / Vue.js"
-      },
-      {
-        "description": "Lightweight, ultra-fast websites for service businesses. Perfect for tradespeople, contractors, and local businesses. References: gravaris.pl, xkop.com.pl, parysbarber.pl.",
-        "title": "Landing Pages (Astro)"
-      },
-      {
-        "description": "Improving Core Web Vitals, faster load times, better Google rankings. WordPress, Shopify, Magento, Shoper — any platform.",
-        "title": "Web Vitals Optimisation"
-      },
-      {
-        "description": "Compositing videos from photos and footage. Creating cohesive productions with music, subtitles, and effects.",
-        "title": "Video editing"
-      },
-      {
-        "description": "Photo retouching and editing, background removal, color correction, and preparing graphics for online publishing and print.",
-        "title": "Raster graphics editing"
-      },
-      {
-        "description": "Creating and editing vector graphics in SVG, AI, EPS formats. Scalable files ready for use at any size.",
-        "title": "Vector graphics"
-      },
-      {
-        "description": "Generating and designing logotypes in vector format. Clean, professional design ready for print and online publishing.",
-        "title": "Logo design"
-      },
-      {
-        "description": "Designing double-sided business cards following brand guidelines. Print-ready files at 300 DPI resolution.",
-        "title": "Business cards"
-      },
-      {
-        "description": "Designing advertising banners for online and offline campaigns. Animated and static formats tailored to platform specifications.",
-        "title": "Advertising banners"
-      },
-      {
-        "description": "Managing and optimising Google Ads campaigns for clients — campaign structure, keyword research, bid and Quality Score optimisation, performance reporting and ROAS.",
-        "title": "Google Ads Campaign Management / SEM"
+        "id": "marketing",
+        "title": "Marketing and graphics",
+        "headline": "A consistent brand look and Google ads that make sense for your business.",
+        "forWhom": "For businesses that want to win customers from Google and look consistent online and in print.",
+        "includes": [
+          "Google Ads / SEM campaigns: structure, keywords, bid optimisation and results reporting",
+          "Logo design in vector format, ready for print and web",
+          "Double-sided business cards at 300 DPI, matching your brand",
+          "Static and animated ad banners for online and offline campaigns",
+          "Raster and vector graphics: photo retouching, background removal, SVG / AI / EPS files",
+          "Video editing: music, captions and effects"
+        ]
       }
     ],
-    "title": "Services"
+    "cta": "Ask for a quote",
+    "ctaHeading": "Not sure which package fits?",
+    "ctaText": "Write or call: I'll tell you what makes sense in your situation."
   },
   "techStack": {
-    "heading": "Tech stack",
+    "heading": "What I work with",
     "skills": [
       "Shopify",
       "Astro",
@@ -330,5 +358,27 @@
     },
     "ctaHeading": "Start with a free consultation",
     "ctaText": "We will talk about your goal, experience and health. No strings attached."
+  },
+  "caseStudies": {
+    "kicker": "Case study",
+    "metricsNote": "Lighthouse, mobile, single test run on 4 December 2026.",
+    "heading": "Case studies",
+    "intro": "Selected projects told from the business side: the problem the client came with, what I did and how it works in practice.",
+    "readMore": "See the case study",
+    "backToPortfolio": "Back to portfolio",
+    "client": "Client",
+    "industry": "Industry",
+    "location": "Location",
+    "visitSite": "Visit the site",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "result": "What the client got",
+    "metricsHeading": "Lighthouse scores (mobile)",
+    "technologies": "Technologies",
+    "wip": "Work in progress",
+    "ctaHeading": "Want a similar result for your business?",
+    "ctaText": "Tell me about your business. I will tell you what can be done and how long it takes.",
+    "ctaButton": "Free consultation",
+    "titleSuffix": "case study | Marcin Gromek"
   }
 }

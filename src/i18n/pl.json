@@ -1,8 +1,16 @@
 {
+  "common": {
+    "newTab": "otwiera się w nowej karcie",
+    "skipLink": "Przejdź do treści"
+  },
   "about": {
-    "description": "Frontend developer z pasją do tworzenia szybkich, responsywnych i przyjaznych użytkownikowi aplikacji webowych. Specjalizuję się w ekosystemie React oraz platformach e-commerce takich jak Shopify i WordPress.",
-    "experience": "10+ lat doświadczenia w e-commerce & web development",
-    "heading": "O mnie"
+    "heading": "Kim jestem",
+    "paragraphs": [
+      "Od ponad dziesięciu lat buduję strony i sklepy internetowe. Zaczynałem w agencjach, gdzie pracowałem przy projektach dla takich marek jak Avon, Bank Pekao czy Emirates NBD, a w Wunderman Thompson uczyłem się, jak wygląda praca przy dużych projektach.",
+      "Dziś pomagam głównie lokalnym firmom i sklepom, które chcą być widoczne w Google i sprzedawać przez internet. Wiem, jak wiele zależy od szybkości strony, bo wolna strona to klient, który zamyka kartę.",
+      "Dbam o szybkość strony na telefonie, podstawy SEO i to, żeby odwiedzający wiedział, co zrobić dalej: zadzwonić albo zamówić.",
+      "Pracuję bezpośrednio z Tobą, bez pośredników i przekazywania zlecenia z rąk do rąk. Mieszkam w Ostrowi Mazowieckiej i zdalnie obsługuję klientów z całej Polski."
+    ]
   },
   "contact": {
     "description": "Masz pytania lub chcesz omówić projekt? Skontaktuj się ze mną bezpośrednio lub wypełnij formularz kontaktowy.",
@@ -32,16 +40,18 @@
     }
   },
   "cta": {
-    "button": "Napisz do mnie",
-    "description": "Skontaktuj się ze mną, aby omówić Twój projekt",
-    "heading": "Zainteresowany współpracą?"
+    "heading": "Porozmawiajmy o Twoim projekcie",
+    "description": "Umów bezpłatną, 20-minutową konsultację. Opowiesz mi o swojej firmie, a ja powiem, co ma sens, ile to mniej więcej kosztuje i od czego zacząć. Bez zobowiązań.",
+    "button": "Bezpłatna konsultacja",
+    "phoneLead": "Wolisz zadzwonić?",
+    "phoneLabel": "Zadzwoń: 666 211 109"
   },
   "experience": {
     "heading": "Doświadczenie",
     "timeline": [
       {
         "company": "Freelance",
-        "description": "Projekty freelance dla klientów e-commerce. Implementacja rozwiązań UI/UX przy użyciu Astrojs, Shopify, WordPress, JavaScript, HTML, CSS3.",
+        "description": "Projekty freelance dla klientów e-commerce. Implementacja rozwiązań UI/UX przy użyciu Astro, Shopify, WordPress, JavaScript, HTML, CSS3.",
         "period": "2026–obecnie",
         "role": "Frontend Developer"
       },
@@ -108,10 +118,16 @@
     "address": "Ostrów Mazowiecka"
   },
   "hero": {
-    "cta": "Zobacz portfolio",
+    "eyebrow": "Ostrów Mazowiecka · zdalnie w całej Polsce",
     "name": "Marcin Gromek",
-    "subtitle": "Specjalizuję się w Shopify, WordPress, React, Vue.js",
-    "title": "Frontend Developer"
+    "title": "Strony, sklepy i automatyzacje, które oszczędzają czas i zdobywają klientów",
+    "subtitle": "Marcin Gromek. Od ponad 10 lat tworzę strony i sklepy internetowe, dziś głównie dla lokalnych firm. Tłumaczę wszystko po ludzku, bez żargonu.",
+    "ctaPrimary": "Bezpłatna konsultacja",
+    "ctaSecondary": "Zobacz realizacje",
+    "call": "Zadzwoń: 666 211 109",
+    "whatsapp": "Napisz na WhatsApp",
+    "contactLabel": "Szybki kontakt",
+    "portraitAlt": "Marcin Gromek, twórca stron i sklepów internetowych"
   },
   "nav": {
     "contact": "Kontakt",
@@ -121,6 +137,7 @@
     "training": "Trening"
   },
   "portfolio": {
+    "projectsHeading": "Wszystkie projekty",
     "agencyHighlights": "Najważniejsze projekty agencyjne obejmują współpracę z markami takimi jak:",
     "agencyProjects": "Projekty agencyjne",
     "description": "Wybrane projekty z ponad 10 lat doświadczenia w e-commerce i web development",
@@ -130,90 +147,101 @@
     "viewProject": "Zobacz projekt",
     "wip": "W realizacji"
   },
-  "projects": {
-    "heading": "Wybrane projekty",
-    "highlights": [
+  "trust": {
+    "lead": "Pracowałem przy projektach dla marek:",
+    "brands": [
+      "Avon",
+      "Bank Pekao",
+      "Emirates NBD",
+      "PLAY",
+      "Tatuum",
+      "Marilyn",
+      "Cosmedica"
+    ]
+  },
+  "process": {
+    "heading": "Jak pracuję",
+    "steps": [
       {
-        "description": "Strona wizytówka dla barbera — nowoczesny design z sekcją realizacji wideo (reels), cookie consent z opóźnieniem dla LCP, integracja GTM/GA4 i ciemnym motywem.",
-        "tags": ["Astro", "Tailwind CSS", "Google Tag Manager", "GA4"],
-        "title": "Parys Saint-Barber"
+        "title": "Rozmowa",
+        "text": "Poznaję Twoją firmę i cele. Pierwsza konsultacja jest bezpłatna."
       },
       {
-        "description": "Strona firmowa dla specjalisty od robót ziemnych i wykopów stawów. Nowoczesny, minimalistyczny design z galerią realizacji i responsywnym layoutem.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "Gravaris"
+        "title": "Propozycja i wycena",
+        "text": "Dostajesz jasny plan, termin i jasną wycenę przed startem."
       },
       {
-        "description": "Strona firmowa dla wykonawcy robót ziemnych i hydrotechnicznych z 15+ letnim doświadczeniem. Elegancki dark design z portfolio 23 realizacji.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "XKOP"
+        "title": "Realizacja",
+        "text": "Robię stronę lub sklep i pokazuję postępy, żeby postępy było widać na bieżąco i można było wcześnie reagować."
       },
       {
-        "description": "Sklep e-commerce z ergonomicznymi biurkami i akcesoriami. Custom features: video gallery na PDP, konfigurator produktów, zaawansowana prezentacja 3D.",
-        "tags": ["Shopify", "Liquid", "JavaScript", "CSS3"],
-        "title": "Desky"
+        "title": "Wsparcie po starcie",
+        "text": "Po uruchomieniu nadal jestem pod ręką: poprawki, pytania, dalszy rozwój."
       }
-    ],
+    ]
+  },
+  "projects": {
+    "heading": "Wybrane realizacje",
     "viewAll": "Zobacz wszystkie projekty"
   },
   "services": {
-    "cta": "Skontaktuj się",
-    "ctaHeading": "Zainteresowany?",
-    "description": "Tworzę strony internetowe i sklepy online — od prostych stron wizytówek po rozbudowane aplikacje webowe. Specjalizuję się również w optymalizacji szybkości ładowania i Core Web Vitals.",
-    "items": [
+    "title": "Usługi",
+    "seoTitle": "Usługi: strony, sklepy i automatyzacje – Ostrów Mazowiecka",
+    "description": "Strony i sklepy internetowe, automatyzacje dla firm oraz marketing i grafika. Pracuję z firmami z Ostrowi Mazowieckiej i okolic – wycena indywidualna.",
+    "intro": "Trzy pakiety dla właścicieli firm. Mówisz, co chcesz osiągnąć, a ja dobieram rozwiązanie i podaję wycenę dopasowaną do Twojej sytuacji.",
+    "forLabel": "Dla kogo",
+    "includesLabel": "Co obejmuje",
+    "priceNote": "Wycena indywidualna",
+    "packages": [
       {
-        "description": "Strony firmowe, blogi, sklepy online. Modyfikacje motywów, naprawianie problemów, przyspieszanie wolnych WordPressów. Realizacje: nellijewels.com.",
-        "title": "WordPress / WooCommerce"
+        "id": "web",
+        "title": "Strona lub sklep internetowy",
+        "headline": "Strona, która dobrze wygląda na telefonie i ułatwia klientom kontakt z Tobą.",
+        "forWhom": "Dla firm usługowych, rzemieślników, sklepów i marek, które chcą być widoczne w Google i wyglądać profesjonalnie na telefonie.",
+        "includes": [
+          "Strony firmowe w Astro – lekkie i łatwe w utrzymaniu",
+          "Strony i sklepy na WordPressie / WooCommerce: nowe realizacje, poprawki motywów, poprawa szybkości istniejących stron",
+          "Sklepy na Shopify z własnym motywem, płatnościami, kurierami i integracją z Baselinkerem",
+          "Aplikacje webowe w React, Next.js i Vue.js",
+          "Szybkość strony na telefonie (Core Web Vitals) i podstawowe SEO – na każdej platformie"
+        ]
       },
       {
-        "description": "Profesjonalne sklepy z custom motywami, integracjami z płatnościami, kurierami, Baselinker. Realizacje: theeight.pl, Desky.com, WojanShop.pl, MIIOR7.com, Bellman Espresso.",
-        "title": "Shopify"
+        "id": "automations",
+        "title": "Automatyzacje dla firm",
+        "badge": "Nowość",
+        "headline": "Mniej ręcznej roboty, mniej straconych klientów.",
+        "forWhom": "Dla lokalnych firm z Ostrowi Mazowieckiej i okolic: gabinetów, salonów, warsztatów, usługodawców i sklepów, które tracą czas na telefony, przypomnienia i papierkową robotę.",
+        "includes": [
+          "Przykład: klient umawia wizytę wieczorem przez stronę, dzień wcześniej dostaje SMS z przypomnieniem, a Ty nie odbierasz telefonów w sprawie terminu.",
+          "Rezerwacja wizyt online z przypomnieniami SMS i e-mail oraz synchronizacją z kalendarzem – mniej klientów, którzy nie przychodzą na umówioną wizytę",
+          "Zapytania z formularza i nieodebrane połączenia nie giną: klient dostaje automatyczną odpowiedź, Ty powiadomienie, a kontakt trafia do arkusza Google albo programu do obsługi klientów (CRM)",
+          "Automatyczna prośba o opinię w Google po wizycie klienta",
+          "Oferty, wyceny i dokumenty generowane z formularza bez ręcznego przepisywania danych"
+        ],
+        "note": "Rozwiązania szyję na miarę lokalnych firm – zaczynamy od rozmowy o tym, co zabiera Ci najwięcej czasu."
       },
       {
-        "description": "Nowoczesne aplikacje webowe. Projekty dla Banku Pekao S.A., Emirates NBD, operatora PLAY (React), marki Marilyn, Tatuum, Cosmedica, Mastivo (Vue.js).",
-        "title": "React / Next.js / Vue.js"
-      },
-      {
-        "description": "Lekkie, superszybkie strony dla firm usługowych. Idealne dla rzemieślników, budowlańców, lokalnych biznesów. Realizacje: gravaris.pl, xkop.com.pl, parysbarber.pl.",
-        "title": "Strony wizytówki (Astro)"
-      },
-      {
-        "description": "Poprawa Core Web Vitals, przyspieszenie działania, lepsze pozycje w Google. WordPress, Shopify, Magento, Shoper — każda platforma.",
-        "title": "Optymalizacja Web Vitals"
-      },
-      {
-        "description": "Składanie filmów ze zdjęć i materiałów wideo. Tworzenie spójnych produkcji z muzyką, napisami i efektami.",
-        "title": "Montaż wideo"
-      },
-      {
-        "description": "Retusz i edycja zdjęć, wycinanie obiektów z tła, korekcja kolorów i przygotowanie grafiki do publikacji online i druku.",
-        "title": "Obróbka grafiki rastrowej"
-      },
-      {
-        "description": "Tworzenie i edycja grafiki wektorowej w formatach SVG, AI, EPS. Skalowalne pliki gotowe do użycia w każdym rozmiarze.",
-        "title": "Grafika wektorowa"
-      },
-      {
-        "description": "Generowanie i projektowanie logotypów w formacie wektorowym. Czysty, profesjonalny design gotowy do druku i publikacji online.",
-        "title": "Projektowanie logo"
-      },
-      {
-        "description": "Projektowanie dwustronnych wizytówek zgodnie z wytycznymi marki. Pliki gotowe do druku w rozdzielczości 300 DPI.",
-        "title": "Wizytówki"
-      },
-      {
-        "description": "Projektowanie bannerów reklamowych na potrzeby kampanii online i offline. Animowane i statyczne formaty dostosowane do specyfikacji platformy.",
-        "title": "Bannery reklamowe"
-      },
-      {
-        "description": "Prowadzenie i optymalizacja kampanii Google Ads dla klientów — struktura kampanii, dobór słów kluczowych, optymalizacja stawek i Quality Score, raportowanie wyników i ROAS.",
-        "title": "Zarządzanie kampaniami Google Ads / SEM"
+        "id": "marketing",
+        "title": "Marketing i grafika",
+        "headline": "Spójny wygląd marki i reklamy Google, które mają sens dla Twojej firmy.",
+        "forWhom": "Dla firm, które chcą pozyskiwać klientów z Google i wyglądać spójnie w internecie i w druku.",
+        "includes": [
+          "Kampanie Google Ads / SEM: struktura, słowa kluczowe, optymalizacja stawek i raportowanie wyników",
+          "Projekt logo w formacie wektorowym, gotowy do druku i internetu",
+          "Wizytówki dwustronne w 300 DPI, zgodne z identyfikacją marki",
+          "Bannery reklamowe statyczne i animowane dla kampanii online i offline",
+          "Grafika rastrowa i wektorowa: retusz zdjęć, wycinanie z tła, pliki SVG / AI / EPS",
+          "Montaż wideo: muzyka, napisy i efekty"
+        ]
       }
     ],
-    "title": "Usługi"
+    "cta": "Zapytaj o wycenę",
+    "ctaHeading": "Nie wiesz, który pakiet wybrać?",
+    "ctaText": "Napisz lub zadzwoń, powiem, co ma sens w Twojej sytuacji."
   },
   "techStack": {
-    "heading": "Stack technologiczny",
+    "heading": "Czym pracuję",
     "skills": [
       "Shopify",
       "Astro",
@@ -226,10 +254,10 @@
     ]
   },
   "training": {
-    "metaTitle": "Trener personalny Ostrów Mazowiecka - Marcin | gromek.dev",
+    "metaTitle": "Trener personalny Ostrów Mazowiecka – Marcin | gromek.dev",
     "metaDescription": "Certyfikowany trener personalny i instruktor siłowni w Ostrowi Mazowieckiej. Treningi 1:1, w małych grupach i plany online. Bezpłatna konsultacja na start.",
-    "title": "Trening personalny - Ostrów Mazowiecka",
-    "lead": "Certyfikowany trener personalny i instruktor siłowni. Pomagam zacząć trenować bezpiecznie, poprawić technikę i osiągnąć cel - od redukcji po budowanie siły.",
+    "title": "Trening personalny – Ostrów Mazowiecka",
+    "lead": "Certyfikowany trener personalny i instruktor siłowni. Pomagam zacząć trenować bezpiecznie, poprawić technikę i osiągnąć cel – od redukcji po budowanie siły.",
     "cta": "Umów bezpłatną konsultację",
     "about": {
       "heading": "O mnie",
@@ -252,8 +280,8 @@
           "price": "Cena ustalana indywidualnie"
         },
         {
-          "title": "Trening w małej grupie (2-3 osoby)",
-          "description": "Trening z partnerem lub znajomymi - ta sama opieka trenera, niższy koszt na osobę.",
+          "title": "Trening w małej grupie (2–3 osoby)",
+          "description": "Trening z partnerem lub znajomymi – ta sama opieka trenera, niższy koszt na osobę.",
           "price": "Cena ustalana indywidualnie"
         },
         {
@@ -324,11 +352,33 @@
         },
         {
           "question": "Czy mogę trenować online, jeśli nie mieszkam w Ostrowi Mazowieckiej?",
-          "answer": "Tak - plan treningowy online i konsultacja wideo są dostępne niezależnie od miejsca zamieszkania."
+          "answer": "Tak – plan treningowy online i konsultacja wideo są dostępne niezależnie od miejsca zamieszkania."
         }
       ]
     },
     "ctaHeading": "Zacznij od bezpłatnej konsultacji",
     "ctaText": "Porozmawiamy o Twoim celu, doświadczeniu i zdrowiu. Bez zobowiązań."
+  },
+  "caseStudies": {
+    "kicker": "Realizacja",
+    "metricsNote": "Pomiar Lighthouse, wersja mobilna, pojedynczy test z 4 grudnia 2026 r.",
+    "heading": "Case studies",
+    "intro": "Wybrane realizacje opisane od strony biznesu: z jakim problemem przyszedł klient, co zrobiłem i jak to działa w praktyce.",
+    "readMore": "Zobacz realizację",
+    "backToPortfolio": "Wróć do portfolio",
+    "client": "Klient",
+    "industry": "Branża",
+    "location": "Lokalizacja",
+    "visitSite": "Odwiedź stronę",
+    "challenge": "Wyzwanie",
+    "solution": "Rozwiązanie",
+    "result": "Co dostał klient",
+    "metricsHeading": "Pomiary Lighthouse (mobile)",
+    "technologies": "Technologie",
+    "wip": "W realizacji",
+    "ctaHeading": "Chcesz podobny efekt dla swojej firmy?",
+    "ctaText": "Opowiedz mi o swojej firmie. Odpowiem, co da się zrobić i ile to potrwa.",
+    "ctaButton": "Bezpłatna konsultacja",
+    "titleSuffix": "realizacja | Marcin Gromek"
   }
 }

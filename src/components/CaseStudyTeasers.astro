@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  /** Maximum number of teasers to show; all when omitted. */
+  limit?: number;
+}
+
+const { locale, limit } = Astro.props;
+const t = getTranslations(locale);
+const isPl = locale === 'pl';
+
+const caseStudies = (await getCollection('caseStudies'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, limit);
+const projects = await getCollection('projects');
+const imageFor = (projectSlug: string) =>
+  projects.find((p) => p.id === projectSlug)?.data.image;
+
+const hrefFor = (slug: string) =>
+  getLocalizedPath(locale, isPl ? `/realizacje/${slug}` : `/case-studies/${slug}`);
+---
+
+<ul
+  class="grid grid-cols-1 md:grid-cols-2 gap-8 list-none p-0"
+  data-case-study-teasers
+  data-locale={locale}
+>
+  {
+    caseStudies.map((cs) => {
+      const image = imageFor(cs.data.projectSlug);
+      return (
+        <li>
+          <article class="group relative h-full bg-background rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 motion-safe:hover:-translate-y-1 motion-safe:transition-transform motion-safe:duration-200 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-secondary has-[a:focus-visible]:shadow-xl motion-safe:has-[a:focus-visible]:-translate-y-1">
+            <div class="aspect-video bg-text/10 relative overflow-hidden">
+              {cs.data.wip && (
+                <div class="pointer-events-none absolute top-3 left-3 z-10 px-2 py-1 text-xs font-bold bg-amber-400 text-amber-900 rounded-md shadow-sm uppercase tracking-wide">
+                  {t.caseStudies.wip}
+                </div>
+              )}
+              {image && (
+                <img
+                  src={image}
+                  alt={isPl ? `Zrzut ekranu strony ${cs.data.client}` : `Screenshot of the ${cs.data.client} website`}
+                  class="w-full h-full object-cover object-top group-hover:scale-105 group-has-[a:focus-visible]:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  width="800"
+                  height="450"
+                />
+              )}
+            </div>
+            <div class="p-6">
+              <p class="text-sm font-medium text-text/60 mb-1">
+                {isPl ? cs.data.industry : cs.data.industryEn}
+              </p>
+              <h3 class="text-xl font-bold text-text mb-2 group-hover:text-primary group-has-[a:focus-visible]:text-primary transition-colors">
+                {cs.data.client}
+              </h3>
+              <p class="text-text/70 mb-4">
+                {isPl ? cs.data.summary : cs.data.summaryEn}
+              </p>
+              <a
+                href={hrefFor(cs.id)}
+                data-cta={`case-study-teaser-${cs.id}`}
+                class="inline-flex items-center gap-2 text-primary font-medium focus-visible:outline-none group-has-[a:focus-visible]:underline after:absolute after:inset-0 after:content-['']"
+              >
+                {t.caseStudies.readMore}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </li>
+      );
+    })
+  }
+</ul>

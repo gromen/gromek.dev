@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import type { Locale } from '../i18n/utils';
-import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import { getTranslations, getLocalizedPath, getCounterpartPath, isCaseStudyPath } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
@@ -13,26 +13,12 @@ const t = getTranslations(locale);
 
 const otherLocale: Locale = locale === 'pl' ? 'en' : 'pl';
 
-// Map PL paths to EN paths (PL is root, EN has /en prefix)
-const pathMap: Record<string, string> = {
-  '/': '/',
-  '/portfolio': '/portfolio',
-  '/kontakt': '/contact',
-  '/en/': '/',
-  '/en/portfolio': '/portfolio',
-  '/en/contact': '/kontakt',
-  '/uslugi': '/services',
-  '/en/services': '/uslugi',
-  '/trening-personalny': '/personal-training',
-  '/en/personal-training': '/trening-personalny',
-};
-
-const switchPath = pathMap[currentPath] || '/';
-const langSwitchUrl = getLocalizedPath(otherLocale, switchPath);
+const langSwitchUrl = getCounterpartPath(currentPath) ?? getLocalizedPath(otherLocale, '/');
+const onCaseStudy = isCaseStudyPath(currentPath);
 
 const navItems = [
   { href: getLocalizedPath(locale, '/'), label: t.nav.home },
-  { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio },
+  { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio, current: onCaseStudy },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/uslugi' : '/services'), label: t.nav.services },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/trening-personalny' : '/personal-training'), label: t.nav.training },
   { href: getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact'), label: t.nav.contact },
@@ -59,11 +45,11 @@ const navItems = [
               href={item.href}
               class:list={[
                 'px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150',
-                item.href === currentPath
+                (item.href === currentPath || item.current)
                   ? 'bg-text/10 text-text'
                   : 'text-text/70 hover:text-text hover:bg-text/5',
               ]}
-              aria-current={item.href === currentPath ? 'page' : undefined}
+              aria-current={(item.href === currentPath || item.current) ? 'page' : undefined}
             >
               {item.label}
             </a>
@@ -109,11 +95,11 @@ const navItems = [
           href={item.href}
           class:list={[
             'block px-3 py-2.5 rounded-lg text-base font-medium transition-colors duration-150',
-            item.href === currentPath
+            (item.href === currentPath || item.current)
               ? 'bg-text/10 text-text'
               : 'text-text/70 hover:text-text hover:bg-text/5',
           ]}
-          aria-current={item.href === currentPath ? 'page' : undefined}
+          aria-current={(item.href === currentPath || item.current) ? 'page' : undefined}
         >
           {item.label}
         </a>

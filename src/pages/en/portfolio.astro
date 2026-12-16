@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
+import CaseStudyTeasers from '../../components/CaseStudyTeasers.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getTranslations } from '../../i18n/utils';
 import { getSortedProjects } from '../../utils/projects';
@@ -24,7 +25,14 @@ const allProjects = await getSortedProjects();
         </p>
       </header>
 
-      <section class="mb-16">
+      <section class="mb-16" aria-labelledby="case-studies-heading">
+        <h2 id="case-studies-heading" class="text-3xl font-bold text-text mb-3">{t.caseStudies.heading}</h2>
+        <p class="text-text/60 max-w-3xl mb-8">{t.caseStudies.intro}</p>
+        <CaseStudyTeasers locale="en" />
+      </section>
+
+      <section class="mb-16" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="text-3xl font-bold text-text mb-8">{t.portfolio.projectsHeading}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {allProjects.map((project) => (
             <ProjectCard
