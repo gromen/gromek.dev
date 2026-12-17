@@ -1,0 +1,103 @@
+---
+import WorkStage from './WorkStage.astro';
+import { getTranslations, nbsp } from '../i18n/utils';
+import type { Locale } from '../i18n/utils';
+import { getCaseStudies, getCaseStudyPath } from '../utils/caseStudies';
+
+interface Props {
+  locale: Locale;
+  /** Id of a case study to leave out, e.g. the one being read. */
+  exclude?: string;
+  /** Stretch the first project across both columns. */
+  leadFirst?: boolean;
+  /** Load the first image right away (list visible without scrolling). */
+  priorityFirst?: boolean;
+}
+
+const { locale, exclude, leadFirst = false, priorityFirst = false } = Astro.props;
+const t = getTranslations(locale);
+const isPl = locale === 'pl';
+const caseStudies = (await getCaseStudies()).filter(({ id }) => id !== exclude);
+---
+
+<ul class:list={['grid', { 'lead-first': leadFirst }]} data-case-study-teasers>
+  {caseStudies.map((entry, i) => {
+    const { data } = entry;
+    return (
+      <li>
+        <a class="project" href={getCaseStudyPath(locale, entry.id)} data-cta={`case-study-teaser-${entry.id}`}>
+          <WorkStage entry={entry} locale={locale} wide={leadFirst && i === 0} priority={priorityFirst && i === 0} />
+          <div class="info">
+            <h3>{data.client}</h3>
+            <p class="text-muted">{isPl ? nbsp(data.teaser) : data.teaserEn}</p>
+            <ul class="tags">
+              {(isPl ? data.tags : data.tagsEn).map((tag) => <li class="chip">{tag}</li>)}
+              {data.wip && <li class="chip">{t.caseStudies.wip}</li>}
+            </ul>
+          </div>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem);
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, 1fr);
+
+      &.lead-first > li:first-child {
+        grid-column: 1 / -1;
+      }
+
+      &.lead-first > li:last-child {
+        margin-top: clamp(2rem, 6vw, 5rem);
+      }
+    }
+  }
+
+  .project {
+    display: block;
+
+    &:focus-visible {
+      border-radius: var(--radius-card);
+    }
+
+    &:hover,
+    &:focus-visible {
+      h3 {
+        text-decoration-color: var(--primary);
+      }
+
+      :global(.desk) {
+        transform: translate(-2.5%, -3%) scale(1.02);
+      }
+
+      :global(.phone) {
+        transform: translateY(-14%);
+      }
+    }
+  }
+
+  .info {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+  }
+
+  h3 {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.25s;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+  }
+</style>

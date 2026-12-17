@@ -1,0 +1,201 @@
+---
+import type { Locale } from '../i18n/utils';
+import { getLocalizedPath, getTranslations } from '../i18n/utils';
+import ContactBox from './ContactBox.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const contactHref = getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact');
+
+const svg = (inner: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+
+const icons: Record<string, string> = {
+  web: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>'),
+  automations: svg('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'),
+  marketing: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+};
+const check = svg('<polyline points="20 6 9 17 4 12"/>');
+---
+
+<main id="main-content" class="site-container flex-1 pt-12 md:pt-20">
+  <header class="section-head">
+    <h1>{t.services.title}</h1>
+    <p class="max-w-[36rem] text-xl text-muted">{t.services.intro}</p>
+  </header>
+
+  <section class="packages" aria-label={t.services.title}>
+    {t.services.packages.map((pkg) => (
+      <article class="tile package" aria-labelledby={`pkg-${pkg.id}`}>
+        <div class="lead">
+          <div class="top">
+            <span class="icon" set:html={icons[pkg.id]} />
+            {pkg.badge && <span class="chip">{pkg.badge}</span>}
+          </div>
+          <h2 id={`pkg-${pkg.id}`}>{pkg.title}</h2>
+          <p class="headline">{pkg.headline}</p>
+          <p class="text-muted">
+            <strong class="text-text">{t.services.forLabel}:</strong>{' '}{pkg.forWhom}
+          </p>
+          <div class="buy">
+            <p class="text-muted">{t.services.priceNote}</p>
+            <a href={contactHref} data-cta={`services-${pkg.id}`} class="btn btn-main">{t.services.cta}</a>
+          </div>
+        </div>
+
+        <div class="includes">
+          <h3 class="includes-label">{t.services.includesLabel}</h3>
+          <ul>
+            {pkg.includes.map((line) => (
+              <li>
+                <span class="tick" set:html={check} />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+          {pkg.note && <p class="text-muted">{pkg.note}</p>}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section" aria-labelledby="process-heading">
+    <div class="section-head"><h2 id="process-heading">{t.process.heading}</h2></div>
+    <ol class="steps">
+      {t.process.steps.map((step, index) => (
+        <li class="tile step">
+          <span class="num" aria-hidden="true">{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p class="text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <ContactBox locale={locale} ctaId="services" heading={t.services.ctaHeading} text={t.services.ctaText} />
+</main>
+
+<style>
+  .packages {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .package {
+    display: grid;
+    gap: 2rem;
+
+    @media (width >= 60rem) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3rem;
+    }
+  }
+
+  .lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 99rem;
+    background: var(--raised);
+    color: var(--primary);
+  }
+
+  .headline {
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .buy {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .includes {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+
+    @media (width >= 60rem) {
+      padding-left: 3rem;
+      border-left: 1px solid var(--line);
+    }
+
+    ul {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    li {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+
+  .includes-label {
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .tick {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--primary);
+
+    :global(svg) {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 1rem;
+
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .step {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .num {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 99rem;
+    background: var(--text);
+    color: var(--background);
+    font-weight: 600;
+  }
+</style>

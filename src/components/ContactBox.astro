@@ -1,0 +1,83 @@
+---
+import type { Locale } from '../i18n/utils';
+import { getTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  heading?: string;
+  text?: string;
+  /** Prefix of the analytics ids, e.g. "final" gives "final-phone" and "final-whatsapp". */
+  ctaId: string;
+}
+
+const { locale, ctaId } = Astro.props;
+const t = getTranslations(locale);
+const { heading = t.cta.heading, text = t.cta.description } = Astro.props;
+---
+
+<section class="box grow-in" id="kontakt" aria-labelledby="contact-box-heading">
+  <h2 id="contact-box-heading">{heading}</h2>
+  <p>{text}</p>
+  <div class="actions">
+    <a class="btn solid" href="tel:+48666211109" data-cta={`${ctaId}-phone`}>{t.cta.phoneLabel}</a>
+    <a class="btn" href="https://wa.me/48666211109" target="_blank" rel="noopener noreferrer" data-cta={`${ctaId}-whatsapp`}>
+      {t.cta.whatsapp}
+      <span class="sr-only">({t.common.newTab})</span>
+    </a>
+    <a class="btn" href="mailto:gromek.marcin@outlook.com" data-cta={`${ctaId}-email`}>{t.cta.email}</a>
+  </div>
+</section>
+
+<style>
+  .box {
+    display: grid;
+    gap: 2rem;
+    margin-block: clamp(4rem, 9vw, 8rem);
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--primary);
+    color: var(--on-primary);
+
+    h2 {
+      font-size: clamp(2.3rem, 7vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    p {
+      max-width: 36rem;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    :focus-visible {
+      outline-color: currentColor;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .btn {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+  }
+
+  .solid {
+    border-color: var(--on-primary);
+    background: var(--on-primary);
+    color: var(--primary);
+
+    &:hover {
+      background: color-mix(in srgb, var(--on-primary) 88%, var(--primary));
+    }
+  }
+</style>

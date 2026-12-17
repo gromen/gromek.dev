@@ -47,3 +47,32 @@
     });
   })();
 </script>
+
+<script is:inline>
+  // Delegated click tracking. Sends events only when gtag exists (i.e. after cookie consent).
+  document.addEventListener('click', (event) => {
+    if (typeof window.gtag !== 'function') return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const link = target.closest('a[href^="tel:"], a[href*="wa.me"], a[href^="mailto:"]');
+    if (link) {
+      // Contact links report only contact_click, so a data-cta contact link is not counted twice.
+      const href = link.getAttribute('href') || '';
+      const method = href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : 'whatsapp';
+      const params = { method, page_path: location.pathname };
+      const ctaId = link.getAttribute('data-cta');
+      window.gtag('event', 'contact_click', ctaId ? { ...params, cta_id: ctaId } : params);
+      return;
+    }
+
+    const cta = target.closest('[data-cta]');
+    if (cta) {
+      window.gtag('event', 'cta_click', {
+        cta_id: cta.getAttribute('data-cta'),
+        link_url: cta.getAttribute('href') || '',
+        page_path: location.pathname,
+      });
+    }
+  });
+</script>

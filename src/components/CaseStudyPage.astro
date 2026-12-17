@@ -1,0 +1,239 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import CaseStudyTeasers from './CaseStudyTeasers.astro';
+import ContactBox from './ContactBox.astro';
+import Footer from './Footer.astro';
+import Navigation from './Navigation.astro';
+import WorkStage from './WorkStage.astro';
+import { getLocalizedPath, getTranslations, nbsp } from '../i18n/utils';
+import type { Locale } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCaseStudyPath, getWorkImage } from '../utils/caseStudies';
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'>;
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const { data } = entry;
+const isPl = locale === 'pl';
+const t = getTranslations(locale);
+const tidy = (text: string) => (isPl ? nbsp(text) : text);
+
+const url = (await getEntry('projects', data.projectSlug))?.data.url;
+const summary = isPl ? data.summary : data.summaryEn;
+
+const ogImage = await getImage({
+  src: getWorkImage(entry.id, 'desktop'),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpg',
+});
+
+const facts = [
+  { label: t.caseStudies.industry, value: isPl ? data.industry : data.industryEn },
+  ...(data.wip ? [{ label: 'Status', value: t.caseStudies.wip }] : []),
+];
+
+const sections = [
+  { id: 'challenge', heading: t.caseStudies.challenge, items: isPl ? data.challenge : data.challengeEn },
+  { id: 'solution', heading: t.caseStudies.solution, items: isPl ? data.solution : data.solutionEn },
+];
+const results = isPl ? data.results : data.resultsEn;
+---
+
+<BaseLayout
+  title={`${data.client} — ${t.caseStudies.titleSuffix}`}
+  description={summary}
+  locale={locale}
+  ogImage={new URL(ogImage.src, Astro.site).href}
+  ogImageAlt={isPl ? `Zrzut ekranu strony ${data.client}` : `Screenshot of the ${data.client} website`}
+>
+  <Navigation locale={locale} currentPath={getCaseStudyPath(locale, entry.id)} />
+  <main id="main-content" class="site-container flex-1 pt-10 md:pt-16">
+    <a class="back" href={getLocalizedPath(locale, '/portfolio')}>{t.caseStudies.backToPortfolio}</a>
+
+    <header>
+      <h1>{data.client}</h1>
+      <div class="lead">
+        <p>{tidy(summary)}</p>
+        {url && (
+          <a class="btn btn-main" href={url} target="_blank" rel="noopener noreferrer" data-cta={`case-study-visit-${entry.id}`}>
+            {t.caseStudies.visitSite}
+            <span class="sr-only">{new URL(url).hostname} ({t.common.newTab})</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <WorkStage entry={entry} locale={locale} wide priority />
+
+    <dl>
+      {facts.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+      <div>
+        <dt>{t.caseStudies.technologies}</dt>
+        <dd>{data.technologies.join(', ')}</dd>
+      </div>
+    </dl>
+
+    {sections.map(({ id, heading, items }) => (
+      <section class="row" aria-labelledby={`cs-${id}`}>
+        <h2 id={`cs-${id}`}>{heading}</h2>
+        <div class="prose">{items.map((item) => <p>{tidy(item)}</p>)}</div>
+      </section>
+    ))}
+
+    <section class="row" aria-labelledby="cs-result">
+      <h2 id="cs-result">{t.caseStudies.result}</h2>
+      <div>
+        <ul class="results">{results.map((item) => <li>{tidy(item)}</li>)}</ul>
+        {data.metrics.length > 0 && (
+          <div class="metrics">
+            <h3>{t.caseStudies.metricsHeading}</h3>
+            <dl>
+              {data.metrics.map((metric) => (
+                <div>
+                  <dt>{isPl ? metric.label : metric.labelEn}</dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="text-muted">{t.caseStudies.metricsNote}</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="more" aria-labelledby="cs-next">
+      <div class="section-head"><h2 id="cs-next">{t.caseStudies.next}</h2></div>
+      <CaseStudyTeasers locale={locale} exclude={entry.id} />
+    </section>
+
+    <ContactBox locale={locale} ctaId="case-study" heading={t.caseStudies.ctaHeading} text={t.caseStudies.ctaText} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  header {
+    margin-block: 1.25rem clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lead {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+
+    p {
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      line-height: 1.5;
+    }
+
+    @media (width >= 60rem) {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  }
+
+  main > dl {
+    margin-top: 2rem;
+
+    > div {
+      max-width: 30rem;
+    }
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    font-weight: 500;
+  }
+
+  .row {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+
+    @media (width >= 60rem) {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+
+      > h2 {
+        position: sticky;
+        top: 7rem;
+        align-self: start;
+      }
+    }
+  }
+
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .results li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.4;
+
+    &:first-child {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  .metrics {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+
+    > dl > div {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    dd {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .more {
+    margin-top: clamp(5rem, 10vw, 9rem);
+  }
+</style>

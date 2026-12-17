@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/utils';
+import { getWorkImage } from '../utils/caseStudies';
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'>;
+  locale: Locale;
+  /** Wide, shallower stage for full-width placement. */
+  wide?: boolean;
+  /** Load right away (image visible without scrolling). */
+  priority?: boolean;
+}
+
+const { entry, locale, wide = false, priority = false } = Astro.props;
+const { client, color } = entry.data;
+const alt =
+  locale === 'pl' ? `Strona ${client} na komputerze` : `${client} website on a computer`;
+const loading = priority ? 'eager' : 'lazy';
+---
+
+<div
+  class:list={['stage', { wide, 'grow-in': !priority }]}
+  style={`background-color: ${color}; view-transition-name: work-${entry.id}`}
+>
+  <Image
+    class="desk"
+    src={getWorkImage(entry.id, 'desktop')}
+    alt={alt}
+    widths={[480, 800, 1200, 1600]}
+    sizes={wide ? '(width < 80rem) 92vw, 70rem' : '(width < 48rem) 100vw, (width < 80rem) 55vw, 41rem'}
+    loading={loading}
+    fetchpriority={priority ? 'high' : undefined}
+  />
+  <Image
+    class="phone"
+    src={getWorkImage(entry.id, 'mobile')}
+    alt=""
+    widths={[120, 240, 480]}
+    sizes={wide ? '(width < 48rem) 23vw, 14rem' : '(width < 48rem) 23vw, 9rem'}
+    loading={loading}
+  />
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 5 / 4;
+    border-radius: var(--radius-card);
+  }
+
+  .desk,
+  .phone {
+    position: absolute;
+    height: auto;
+    transition: transform 0.7s var(--ease-spring);
+  }
+
+  .desk {
+    top: 17%;
+    left: 9%;
+    width: 110%;
+    max-width: none;
+    border-radius: 0.6rem;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+  }
+
+  .phone {
+    bottom: -9%;
+    left: 5%;
+    width: 23%;
+    border: 0.28rem solid #0b0c0f;
+    border-radius: clamp(0.7rem, 1.5vw, 1.25rem);
+    box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.35);
+  }
+
+  .wide {
+    @media (width >= 48rem) {
+      aspect-ratio: 2 / 1;
+
+      .desk {
+        top: 12%;
+        left: 16%;
+        width: 76%;
+      }
+
+      .phone {
+        bottom: -12%;
+        left: 7%;
+        width: 17%;
+      }
+    }
+  }
+</style>

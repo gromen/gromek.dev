@@ -1,0 +1,57 @@
+---
+import CaseStudyTeasers from './CaseStudyTeasers.astro';
+import ContactBox from './ContactBox.astro';
+import Footer from './Footer.astro';
+import Navigation from './Navigation.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getLocalizedPath, getTranslations } from '../i18n/utils';
+import type { Locale } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCaseStudies } from '../utils/caseStudies';
+import { getSortedProjects } from '../utils/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const featured = new Set((await getCaseStudies()).map(({ data }) => data.projectSlug));
+// Projects with a published case study are already shown at the top of the page.
+const projects = (await getSortedProjects()).filter(({ id }) => !featured.has(id));
+---
+
+<BaseLayout title={`${t.nav.portfolio} — Marcin Gromek`} description={t.portfolio.description} locale={locale}>
+  <Navigation locale={locale} currentPath={getLocalizedPath(locale, '/portfolio')} />
+  <main id="main-content" class="site-container flex-1 pt-12 md:pt-20">
+    <header class="section-head">
+      <h1>{t.portfolio.title}</h1>
+      <p class="max-w-[36rem] text-xl text-muted">{t.portfolio.description}</p>
+    </header>
+
+    <section aria-labelledby="case-studies-heading">
+      <h2 id="case-studies-heading" class="sr-only">{t.projects.heading}</h2>
+      <CaseStudyTeasers locale={locale} leadFirst priorityFirst />
+    </section>
+
+    <section class="section pb-0!" aria-labelledby="projects-heading">
+      <div class="section-head"><h2 id="projects-heading">{t.portfolio.projectsHeading}</h2></div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map(({ data }) => (
+          <ProjectCard
+            title={data.title}
+            description={locale === 'pl' ? data.description : data.descriptionEn}
+            url={data.url}
+            technologies={data.technologies}
+            image={data.image}
+            locale={locale}
+            wip={data.wip}
+          />
+        ))}
+      </div>
+    </section>
+
+    <ContactBox locale={locale} ctaId="portfolio" />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

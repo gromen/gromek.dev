@@ -1,10 +1,10 @@
 ---
 title: "Parys Saint-Barber"
-description: "Strona wizytówka dla barbera — nowoczesny design z sekcją realizacji wideo (reels), cookie consent z opóźnieniem dla LCP, integracja GTM/GA4 i ciemnym motywem."
-descriptionEn: "Business card website for a barber — modern design with video reels section, delayed cookie consent for LCP optimization, GTM/GA4 integration, and dark mode."
+description: "Strona barbera z własnym systemem rezerwacji online, dwustronną integracją z Kalendarzem Google, potwierdzeniami e-mail i panelem do zarządzania wizytami."
+descriptionEn: "Barber website with a custom online booking system, two-way Google Calendar integration, email confirmations and an appointment management panel."
 url: "https://parysbarber.pl"
 technologies:
-  ["Astro", "TailwindCSS", "Google Tag Manager", "GA4", "Cloudflare Pages"]
+  ["Astro", "TailwindCSS", "Cloudflare Workers", "Cloudflare D1", "Google Calendar API", "Google Tag Manager", "GA4"]
 image: "/images/projects/parysbarber-desktop.webp"
 category: "independent"
 featured: true
@@ -22,4 +22,7 @@ Strona internetowa dla profesjonalnego barbera — wizytówka z charakterem, odd
 - Sekcja realizacji z interaktywnymi rolkami wideo (play/pause)
 - Cookie consent bar z opóźnieniem po load event (ochrona LCP)
 - Integracja Google Tag Manager + Google Analytics 4 (ładowanie dopiero po zgodzie)
-- Wdrożenie na Cloudflare Pages
+- System rezerwacji online z panelem barbera (Cloudflare D1)
+- Dwustronna integracja z Kalendarzem Google
+- Potwierdzenia e-mail z linkiem do odwołania i plikiem kalendarza, powiadomienia push dla barbera
+- Wdrożenie na Cloudflare Workers

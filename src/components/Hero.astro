@@ -1,53 +1,159 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/utils';
-import { getTranslations } from '../i18n/utils';
+import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import { getWorkImage } from '../utils/caseStudies';
 
 interface Props {
   locale: Locale;
-  subtitle: string;
-  ctaText: string;
-  ctaHref: string;
 }
 
-const { locale, subtitle, ctaText, ctaHref }: Props = Astro.props as Props;
+const { locale } = Astro.props;
 const t = getTranslations(locale);
+
+// The strip is decorative: the same projects are listed with links further down the page.
+const strip = [
+  ['cos-wiecej-niz-pasja', 'desktop'],
+  ['parysbarber', 'mobile'],
+  ['salme', 'desktop'],
+  ['cos-wiecej-niz-pasja', 'mobile'],
+  ['parysbarber', 'desktop'],
+  ['salme', 'mobile'],
+] as const;
 ---
 
-<section class="relative py-20 md:py-32 overflow-hidden">
-  <div class="site-container [&>*]:mx-auto [&>*]:max-w-4xl">
-    <div class="text-center">
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight flex flex-col items-center justify-center gap-2 motion-reduce:opacity-100 motion-safe:animate-fade-up motion-safe:[animation-fill-mode:forwards]">
-        <span>{t.hero.name}</span>
-        <span class="text-3xl sm:text-4xl md:text-5xl font-semibold">{t.hero.title}</span>
-      </h1>
-      <p class="mt-6 text-xl sm:text-2xl text-text/70 opacity-0 motion-reduce:opacity-100 motion-safe:animate-fade-up motion-safe:[animation-delay:300ms] motion-safe:[animation-fill-mode:forwards]">
-        {subtitle}
-      </p>
-      <div class="mt-10 opacity-0 motion-reduce:opacity-100 motion-safe:animate-fade-up motion-safe:[animation-delay:550ms] motion-safe:[animation-fill-mode:forwards]">
-        <a
-          href={ctaHref}
-          class="inline-flex items-center px-6 py-3 text-base font-medium rounded-lg
-                 bg-primary text-background hover:bg-primary/90 hover:scale-105
-                 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary active:scale-95"
-        >
-          {ctaText}
-          <svg
-            class="ml-2 -mr-1 w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 7l5 5m0 0l-5 5m5-5H6"
-            ></path>
-          </svg>
-        </a>
+<div class="hero">
+  <div class="site-container">
+    <h1>
+      {t.hero.title.map((line) => <span class="line"><span>{line}</span>{' '}</span>)}
+    </h1>
+    <div class="intro">
+      <p>{t.hero.subtitle}</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#kontakt" data-cta="hero-consultation">{t.hero.ctaPrimary}</a>
+        <a class="btn" href={getLocalizedPath(locale, '/portfolio')} data-cta="hero-portfolio">{t.hero.ctaSecondary}</a>
       </div>
     </div>
   </div>
-</section>
+
+  <div class="strip" aria-hidden="true">
+    <ul>
+      {strip.map(([id, device], i) => (
+        <li class={device}>
+          <Image
+            src={getWorkImage(id, device)}
+            alt=""
+            widths={device === 'desktop' ? [480, 800, 1200] : [160, 240, 480]}
+            sizes={device === 'desktop' ? '(width < 40rem) 21rem, min(53vw, 47rem)' : '(width < 40rem) 7rem, min(16vw, 14rem)'}
+            loading={i < 3 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 8vw, 6.5rem);
+  }
+
+  h1 {
+    max-width: 12em;
+    font-size: clamp(2.6rem, 8.2vw, 6.5rem);
+  }
+
+  .line {
+    display: block;
+    overflow: clip;
+    margin-bottom: -0.14em;
+    padding-bottom: 0.14em;
+
+    > span {
+      display: block;
+      animation: rise 0.8s var(--ease-spring) both;
+    }
+
+    &:nth-child(2) > span {
+      animation-delay: 0.08s;
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+
+    p {
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      line-height: 1.5;
+    }
+
+    @media (width >= 60rem) {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* The strip of real work slides sideways as the page scrolls */
+  .strip {
+    overflow: clip;
+    margin-top: clamp(3rem, 6vw, 5rem);
+
+    ul {
+      display: flex;
+      gap: clamp(0.75rem, 1.6vw, 1.5rem);
+      width: max-content;
+      padding-inline: 1.25rem;
+
+      @supports (animation-timeline: scroll()) {
+        animation: slide linear both;
+        animation-timeline: scroll();
+        animation-range: 0 120vh;
+      }
+    }
+
+    li {
+      flex: none;
+      overflow: clip;
+      height: clamp(13rem, 33vw, 29rem);
+      border-radius: clamp(0.8rem, 1.6vw, 1.5rem);
+      background: var(--panel);
+
+      &.desktop {
+        aspect-ratio: 1600 / 1000;
+      }
+
+      &.mobile {
+        aspect-ratio: 480 / 985;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-34%);
+    }
+  }
+</style>

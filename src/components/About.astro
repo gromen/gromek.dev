@@ -1,0 +1,147 @@
+---
+import type { Locale } from '../i18n/utils';
+import { getTranslations } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const coachHref = locale === 'pl' ? 'https://gromek.coach/' : 'https://gromek.coach/en/';
+---
+
+<section class="section" id="o-mnie" aria-labelledby="about-heading">
+  <div class="site-container columns">
+    <div class="intro">
+      <h2 id="about-heading">{t.about.heading}</h2>
+      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        {t.about.coaching}{' '}
+        <a href={coachHref} data-cta="about-coach">gromek.coach</a>.
+      </p>
+    </div>
+    <div>
+      <h3 class="sr-only">{t.experience.heading}</h3>
+      {t.experience.timeline.map((job) => (
+        <details name="experience">
+          <summary>
+            {job.company}
+            <span>{job.period}</span>
+          </summary>
+          <p>{job.description}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+
+    @media (width >= 60rem) {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: 1rem;
+    align-self: start;
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline var(--primary) 2px;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+
+    @media (width >= 60rem) {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.35s var(--ease-spring), content-visibility 0.35s allow-discrete;
+    }
+
+    &[open]::details-content {
+      height: auto;
+    }
+
+    p {
+      max-width: 38rem;
+      padding-bottom: 1.25rem;
+      color: var(--muted);
+    }
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.05rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: padding 0.3s var(--ease-spring), color 0.2s;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Plus sign that turns into a minus when the row is open */
+    &::after {
+      content: '';
+      flex: none;
+      align-self: center;
+      width: 0.9rem;
+      height: 0.9rem;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+      transition: background-size 0.25s;
+    }
+
+    [open] > &::after {
+      background-size: 100% 2px, 2px 0;
+    }
+
+    span {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        padding-left: 0.75rem;
+        color: var(--primary);
+      }
+    }
+  }
+</style>

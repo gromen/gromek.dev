@@ -1,47 +1,39 @@
 {
+  "common": {
+    "newTab": "opens in a new tab",
+    "skipLink": "Skip to main content",
+    "toggleTheme": "Switch between light and dark theme"
+  },
   "about": {
-    "description": "Frontend developer with a passion for building fast, responsive, and user-friendly web applications. I specialize in the React ecosystem and e-commerce platforms like Shopify and WordPress.",
-    "experience": "10+ years of experience in e-commerce & web development",
-    "heading": "About me"
+    "heading": "Over 10 years in code",
+    "paragraphs": [
+      "In agencies I worked on projects for banks and major brands. Today I live in Ostrów Mazowiecka and work directly with business owners.",
+      "You talk to the person who builds your site. You know the scope, timeline and price before we start, and I am still around after launch."
+    ],
+    "coaching": "Outside of work I am also a personal trainer, purely out of passion. More at"
   },
   "contact": {
-    "description": "Have a question or want to discuss a project? Contact me directly or fill out the contact form.",
-    "form": {
-      "email": "Email address",
-      "emailInvalid": "Please enter a valid email address",
-      "emailPlaceholder": "john.doe@example.com",
-      "emailRequired": "Email address is required",
-      "error": "An error occurred while sending the message. Please try again or contact me directly.",
-      "heading": "Contact Form",
-      "message": "Message",
-      "messagePlaceholder": "Describe your project or ask a question...",
-      "messageRequired": "Message is required",
-      "name": "Full name",
-      "namePlaceholder": "John Doe",
-      "nameRequired": "Full name is required",
-      "submit": "Send message",
-      "submitting": "Sending...",
-      "success": "Thank you! Your message has been sent. I'll get back to you as soon as possible."
-    },
+    "description": "Have a question or a project in mind? Call me, message me on WhatsApp or send an email.",
     "heading": "Contact",
     "info": {
       "email": "Email",
       "heading": "Contact Information",
-      "phone": "Phone",
-      "social": "Social Media"
+      "phone": "Phone"
     }
   },
   "cta": {
-    "button": "Contact me",
-    "description": "Get in touch to discuss your project",
-    "heading": "Interested in working together?"
+    "phoneLabel": "Call: +48 666 211 109",
+    "heading": "Let's talk about your website",
+    "description": "A free 20-minute call. I will tell you what makes sense, roughly what it costs and where to start.",
+    "whatsapp": "Message on WhatsApp",
+    "email": "Send an email"
   },
   "experience": {
     "heading": "Experience",
     "timeline": [
       {
         "company": "Freelance",
-        "description": "Freelance projects for e-commerce clients. Implementing UI/UX solutions with Astrojs, Shopify, WordPress, JavaScript, HTML, CSS3.",
+        "description": "Freelance projects for e-commerce clients. Implementing UI/UX solutions with Astro, Shopify, WordPress, JavaScript, HTML, CSS3.",
         "period": "2026–present",
         "role": "Frontend Developer"
       },
@@ -95,7 +87,7 @@
       },
       {
         "company": "Efigence",
-        "description": "Delivering projects for major brands (Bank Pekao S.A., PLAY, Emirates NBD — Dubai business trip). Building websites with HTML5, CSS3, Sass, JavaScript, jQuery, Foundation, Gulp.js.",
+        "description": "Delivering projects for major brands (Bank Pekao S.A., PLAY, Emirates NBD). Building websites with HTML5, CSS3, Sass, JavaScript, jQuery, Foundation, Gulp.js.",
         "period": "2016–2018",
         "role": "Frontend Developer"
       }
@@ -104,116 +96,145 @@
   "footer": {
     "copyright": "Marcin Gromek. All rights reserved.",
     "privacyPolicy": "Privacy policy",
-    "privacyPolicyHref": "/en/privacy-policy",
+    "privacyPolicyHref": "/en/privacy-policy/",
     "address": "Ostrów Mazowiecka, Poland"
   },
   "hero": {
-    "cta": "View portfolio",
-    "name": "Marcin Gromek",
-    "subtitle": "Specializing in Shopify, WordPress, React, Vue.js",
-    "title": "Frontend Developer"
+    "title": [
+      "I build websites and",
+      "stores for businesses"
+    ],
+    "subtitle": "I'm Marcin, a frontend developer with over 10 years of experience. I work from Ostrów Mazowiecka with companies across Poland.",
+    "ctaPrimary": "Book a free consultation",
+    "ctaSecondary": "See my work"
   },
   "nav": {
     "contact": "Contact",
-    "home": "Home",
-    "portfolio": "Portfolio",
+    "portfolio": "Work",
     "services": "Services",
-    "training": "Training"
+    "label": "Main",
+    "switchLanguage": "Przełącz na polski",
+    "about": "About"
   },
   "portfolio": {
-    "agencyHighlights": "Key agency projects include collaborations with brands such as:",
-    "agencyProjects": "Agency Projects",
+    "projectsHeading": "Other projects",
     "description": "Selected projects from over 10 years of experience in e-commerce and web development",
-    "independentProjects": "Independent Projects",
-    "specialProjects": "Special Projects",
-    "title": "Portfolio",
-    "viewProject": "View project",
+    "title": "Work",
     "wip": "In progress"
   },
-  "projects": {
-    "heading": "Featured projects",
-    "highlights": [
+  "trust": {
+    "heading": "I have worked on projects for major brands",
+    "screenshotAlt": "Website of",
+    "brands": [
       {
-        "description": "Business card website for a barber — modern design with video reels section, delayed cookie consent for LCP optimization, GTM/GA4 integration, and dark mode.",
-        "tags": ["Astro", "Tailwind CSS", "Google Tag Manager", "GA4"],
-        "title": "Parys Saint-Barber"
+        "id": "bank-pekao",
+        "name": "Bank Pekao",
+        "sector": "Banking"
       },
       {
-        "description": "Company website for an earthworks and pond excavation specialist. Modern, minimalist design with project gallery and responsive layout.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "Gravaris"
+        "id": "play",
+        "name": "PLAY",
+        "sector": "Telecoms"
       },
       {
-        "description": "Company website for an earthworks and hydrotechnical contractor with 15+ years of experience. Elegant dark design with a portfolio of 23 completed projects.",
-        "tags": ["Astro", "CSS3", "JavaScript", "Netlify"],
-        "title": "XKOP"
+        "id": "emirates-nbd",
+        "name": "Emirates NBD",
+        "sector": "Banking, Dubai"
       },
       {
-        "description": "E-commerce store for ergonomic desks and accessories. Custom features: video gallery on PDP, product configurator, advanced 3D presentation.",
-        "tags": ["Shopify", "Liquid", "JavaScript", "CSS3"],
-        "title": "Desky"
+        "id": "tatuum",
+        "name": "Tatuum",
+        "sector": "Fashion"
+      },
+      {
+        "id": "avon",
+        "name": "Avon",
+        "sector": "Cosmetics"
       }
-    ],
+    ]
+  },
+  "process": {
+    "heading": "How I work",
+    "steps": [
+      {
+        "title": "Conversation",
+        "text": "I learn about your business and goals. The first consultation is free."
+      },
+      {
+        "title": "Proposal and quote",
+        "text": "You get a clear plan, a timeline and a clear quote before we start."
+      },
+      {
+        "title": "Build",
+        "text": "I build the site or store and show progress along the way so you can see it as it happens and react early."
+      },
+      {
+        "title": "Support after launch",
+        "text": "After launch I am still around: tweaks, questions and further development."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Selected work",
     "viewAll": "View all projects"
   },
   "services": {
-    "cta": "Get in touch",
-    "ctaHeading": "Interested?",
-    "description": "I build websites and online stores — from simple landing pages to full-scale web applications. I also specialise in page speed optimisation and Core Web Vitals.",
-    "items": [
+    "title": "Services",
+    "seoTitle": "Services: websites, stores, automation — Ostrów Mazowiecka",
+    "description": "Websites, online stores, business automation, marketing and graphics for businesses in Ostrów Mazowiecka and nearby. Custom quotes.",
+    "intro": "Three packages for business owners. You tell me what you want to achieve, and I pick the right solution and give you a quote tailored to your situation.",
+    "forLabel": "Who it's for",
+    "includesLabel": "What's included",
+    "priceNote": "Custom quote",
+    "packages": [
       {
-        "description": "Business websites, blogs, and online stores. Theme customisation, troubleshooting, and speeding up slow WordPress installs. References: nellijewels.com.",
-        "title": "WordPress / WooCommerce"
+        "id": "web",
+        "title": "Website or online store",
+        "headline": "A site that looks good on a phone and makes it easy for customers to contact you.",
+        "forWhom": "For service businesses, tradespeople, shops and brands that want to be found on Google and look professional on a phone.",
+        "includes": [
+          "Business sites in Astro – lightweight and easy to maintain",
+          "Sites and stores on WordPress / WooCommerce: new builds, theme fixes, improving the speed of existing sites",
+          "Shopify stores with a custom theme, payments, couriers and Baselinker integration",
+          "Web apps in React, Next.js and Vue.js",
+          "Page speed on mobile (Core Web Vitals) and basic SEO – on any platform"
+        ]
       },
       {
-        "description": "Professional stores with custom themes, payment and courier integrations, Baselinker. References: theeight.pl, Desky.com, WojanShop.pl, MIIOR7.com, Bellman Espresso.",
-        "title": "Shopify"
+        "id": "automations",
+        "title": "Business automation",
+        "badge": "New",
+        "headline": "Less manual work, fewer lost customers.",
+        "forWhom": "For local businesses in Ostrów Mazowiecka and nearby: clinics, salons, workshops, service providers and shops that lose time on phone calls, reminders and paperwork.",
+        "includes": [
+          "Example: a customer books an appointment online in the evening, gets an SMS reminder the day before, and you stop taking phone calls about the date.",
+          "Online booking with SMS and e-mail reminders and calendar sync – fewer customers who do not show up for their appointment",
+          "Form enquiries and missed calls do not get lost: the customer gets an automatic reply, you get a notification, and the contact lands in a Google Sheet or a customer management tool (CRM)",
+          "Automatic Google review request after a customer's visit",
+          "Quotes, offers and documents generated from a form without retyping data by hand"
+        ],
+        "note": "I tailor these solutions to local businesses – we start with a conversation about what eats most of your time."
       },
       {
-        "description": "Modern web applications. Projects for Bank Pekao S.A., Emirates NBD, PLAY operator (React), Marilyn, Tatuum, Cosmedica, Mastivo brands (Vue.js).",
-        "title": "React / Next.js / Vue.js"
-      },
-      {
-        "description": "Lightweight, ultra-fast websites for service businesses. Perfect for tradespeople, contractors, and local businesses. References: gravaris.pl, xkop.com.pl, parysbarber.pl.",
-        "title": "Landing Pages (Astro)"
-      },
-      {
-        "description": "Improving Core Web Vitals, faster load times, better Google rankings. WordPress, Shopify, Magento, Shoper — any platform.",
-        "title": "Web Vitals Optimisation"
-      },
-      {
-        "description": "Compositing videos from photos and footage. Creating cohesive productions with music, subtitles, and effects.",
-        "title": "Video editing"
-      },
-      {
-        "description": "Photo retouching and editing, background removal, color correction, and preparing graphics for online publishing and print.",
-        "title": "Raster graphics editing"
-      },
-      {
-        "description": "Creating and editing vector graphics in SVG, AI, EPS formats. Scalable files ready for use at any size.",
-        "title": "Vector graphics"
-      },
-      {
-        "description": "Generating and designing logotypes in vector format. Clean, professional design ready for print and online publishing.",
-        "title": "Logo design"
-      },
-      {
-        "description": "Designing double-sided business cards following brand guidelines. Print-ready files at 300 DPI resolution.",
-        "title": "Business cards"
-      },
-      {
-        "description": "Designing advertising banners for online and offline campaigns. Animated and static formats tailored to platform specifications.",
-        "title": "Advertising banners"
-      },
-      {
-        "description": "Managing and optimising Google Ads campaigns for clients — campaign structure, keyword research, bid and Quality Score optimisation, performance reporting and ROAS.",
-        "title": "Google Ads Campaign Management / SEM"
+        "id": "marketing",
+        "title": "Marketing and graphics",
+        "headline": "A consistent brand look and Google ads that make sense for your business.",
+        "forWhom": "For businesses that want to win customers from Google and look consistent online and in print.",
+        "includes": [
+          "Google Ads / SEM campaigns: structure, keywords, bid optimisation and results reporting",
+          "Logo design in vector format, ready for print and web",
+          "Double-sided business cards at 300 DPI, matching your brand",
+          "Static and animated ad banners for online and offline campaigns",
+          "Raster and vector graphics: photo retouching, background removal, SVG / AI / EPS files",
+          "Video editing: music, captions and effects"
+        ]
       }
     ],
-    "title": "Services"
+    "cta": "Ask for a quote",
+    "ctaHeading": "Not sure which package fits?",
+    "ctaText": "Write or call: I'll tell you what makes sense in your situation."
   },
   "techStack": {
-    "heading": "Tech stack",
     "skills": [
       "Shopify",
       "Astro",
@@ -225,110 +246,48 @@
       "Node.js"
     ]
   },
-  "training": {
-    "metaTitle": "Personal Trainer Ostrów Mazowiecka - Marcin | gromek.dev",
-    "metaDescription": "Certified personal trainer and gym instructor in Ostrów Mazowiecka. 1:1 sessions, small-group training and online plans. Free consultation to get started.",
-    "title": "Personal training - Ostrów Mazowiecka",
-    "lead": "Certified personal trainer and gym instructor. I help you start training safely, improve your technique and reach your goal - from fat loss to building strength.",
-    "cta": "Book a free consultation",
-    "about": {
-      "heading": "About me",
-      "paragraphs": [
-        "My name is Marcin. I am a certified personal trainer and gym instructor. I coach at a gym in Ostrów Mazowiecka and online.",
-        "Every collaboration starts with a conversation: I ask about your goal, training experience, lifestyle and any aches or injuries. Based on that, I build a plan that realistically fits into your week."
-      ],
-      "qualificationsHeading": "Qualifications",
-      "qualifications": [
-        "Certified personal trainer",
-        "Certified gym instructor"
-      ]
+  "caseStudies": {
+    "metricsNote": "Lighthouse, mobile, single test run on 4 December 2026.",
+    "backToPortfolio": "All work",
+    "industry": "Industry",
+    "visitSite": "Visit the site",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "result": "What the client got",
+    "metricsHeading": "Lighthouse scores (mobile)",
+    "technologies": "Technologies",
+    "wip": "Work in progress",
+    "ctaHeading": "Want a similar result for your business?",
+    "ctaText": "Tell me about your business. I will tell you what can be done and how long it takes.",
+    "titleSuffix": "case study | Marcin Gromek",
+    "next": "More work"
+  },
+  "help": {
+    "heading": "How I can help",
+    "more": "See all services",
+    "web": {
+      "title": "Websites and stores",
+      "text": "Fast on a phone, visible on Google and simple to maintain. With payments and couriers if you sell online."
     },
-    "offer": {
-      "heading": "Services and pricing",
-      "items": [
-        {
-          "title": "1:1 personal training",
-          "description": "A session at the gym in Ostrów Mazowiecka, fully tailored to you. Technique coaching, load management and a plan for the weeks ahead.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Small-group training (2-3 people)",
-          "description": "Train with a partner or friends - the same coaching attention at a lower cost per person.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Online training plan",
-          "description": "A personalised training plan prepared after an initial interview. It includes exercises, sets, reps and progression guidelines.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Video consultation",
-          "description": "An online call to discuss your goal, your current training and the next steps.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Free starter consultation",
-          "description": "Before the first session we talk about your goal, experience and health. No strings attached.",
-          "price": "Free"
-        }
-      ]
+    "ads": {
+      "title": "Ads and graphics",
+      "text": "Google Ads, logos, business cards, banners and video editing, all in one style with your site.",
+      "label": "Example Google ad",
+      "headline": "Barber Ostrów Mazowiecka",
+      "body": "Pick a time and book your visit online, no call needed."
     },
-    "audience": {
-      "heading": "Who it is for",
-      "items": [
-        {
-          "title": "Beginners",
-          "description": "You want to start going to the gym, but you do not know where to begin and you are worried about getting injured."
-        },
-        {
-          "title": "Fat loss and physique",
-          "description": "You want to lose weight, look better and feel better."
-        },
-        {
-          "title": "Strength and technique",
-          "description": "You already train, but you want to move correctly and make progress in lifts such as the squat, deadlift and bench press."
-        }
-      ]
+    "automation": {
+      "title": "Automation",
+      "text": "A customer books on your site and the appointment lands in your calendar by itself. Try the example.",
+      "legend": "Pick a time",
+      "calendar": "Your calendar",
+      "empty": "The new appointment will show up here.",
+      "booked": "New appointment",
+      "confirmed": "Added to the calendar. The customer got a confirmation."
     },
-    "process": {
-      "heading": "How we work together",
-      "steps": [
-        {
-          "title": "Free consultation",
-          "description": "We get to know each other and set your goal and what is realistic."
-        },
-        {
-          "title": "Interview and plan",
-          "description": "I gather information about your health, experience and available time, and we set short- and long-term goals."
-        },
-        {
-          "title": "Training sessions",
-          "description": "We work on technique and gradually increase the load."
-        },
-        {
-          "title": "Progress checks",
-          "description": "We regularly review your results and adjust the plan when needed."
-        }
-      ]
-    },
-    "faq": {
-      "heading": "Frequently asked questions",
-      "items": [
-        {
-          "question": "I have never trained before. Is this for me?",
-          "answer": "Yes. I tailor the plan to your current abilities, and the first sessions focus on learning technique."
-        },
-        {
-          "question": "What if something hurts or I have an injury?",
-          "answer": "Tell me about it during the consultation. If you have health issues, I will ask for clearance from your doctor or physiotherapist and adapt the exercises."
-        },
-        {
-          "question": "Can I train online if I do not live in Ostrów Mazowiecka?",
-          "answer": "Yes - the online training plan and the video consultation are available wherever you live."
-        }
-      ]
-    },
-    "ctaHeading": "Start with a free consultation",
-    "ctaText": "We will talk about your goal, experience and health. No strings attached."
+    "tech": {
+      "title": "Technologies",
+      "text": "I match them to the business, not the other way round."
+    }
   }
 }
