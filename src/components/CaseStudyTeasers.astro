@@ -10,9 +10,11 @@ interface Props {
   exclude?: string;
   /** Stretch the first project across both columns. */
   leadFirst?: boolean;
+  /** Load the first image right away (list visible without scrolling). */
+  priorityFirst?: boolean;
 }
 
-const { locale, exclude, leadFirst = false } = Astro.props;
+const { locale, exclude, leadFirst = false, priorityFirst = false } = Astro.props;
 const t = getTranslations(locale);
 const isPl = locale === 'pl';
 const caseStudies = (await getCaseStudies()).filter(({ id }) => id !== exclude);
@@ -24,7 +26,7 @@ const caseStudies = (await getCaseStudies()).filter(({ id }) => id !== exclude);
     return (
       <li>
         <a class="project" href={getCaseStudyPath(locale, entry.id)} data-cta={`case-study-teaser-${entry.id}`}>
-          <WorkStage entry={entry} locale={locale} wide={leadFirst && i === 0} />
+          <WorkStage entry={entry} locale={locale} wide={leadFirst && i === 0} priority={priorityFirst && i === 0} />
           <div class="info">
             <h3>{data.client}</h3>
             <p class="text-muted">{isPl ? nbsp(data.teaser) : data.teaserEn}</p>

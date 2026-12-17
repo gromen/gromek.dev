@@ -31,7 +31,7 @@ const projects = (await getSortedProjects()).filter(({ id }) => !featured.has(id
 
     <section aria-labelledby="case-studies-heading">
       <h2 id="case-studies-heading" class="sr-only">{t.projects.heading}</h2>
-      <CaseStudyTeasers locale={locale} leadFirst />
+      <CaseStudyTeasers locale={locale} leadFirst priorityFirst />
     </section>
 
     <section class="section pb-0!" aria-labelledby="projects-heading">
