@@ -4,6 +4,11 @@ client: "Coś więcej niż pasja"
 industry: "Kolekcja koszulek piłkarskich"
 industryEn: "Football shirt collection"
 projectSlug: "cos-wiecej-niz-pasja"
+teaser: "Ponad 80 meczowych koszulek Wisły Kraków, każda z osobną stroną."
+teaserEn: "More than 80 Wisła Kraków match shirts, each with its own page."
+tags: ["Katalog", "Filtry i lupa"]
+tagsEn: ["Catalogue", "Filters and magnifier"]
+color: "#f0a3ab"
 summary: "Internetowe muzeum meczowych koszulek Wisły Kraków: kolekcja znana z Instagrama dostała własne miejsce z filtrami i osobną stroną dla każdej koszulki."
 summaryEn: "An online museum of Wisła Kraków match shirts: a collection known from Instagram got its own home, with filters and a separate page for every shirt."
 challenge:
@@ -30,5 +35,5 @@ resultsEn:
   - "Fans can use the site to offer a shirt for the collection via Instagram or email."
 technologies: ["Astro", "TypeScript", "View Transitions", "CSS Scroll-driven Animations", "Cloudflare Workers"]
 metrics: []
-order: 2
+order: 3
 ---

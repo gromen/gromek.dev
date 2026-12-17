@@ -24,9 +24,14 @@ const caseStudiesCollection = defineCollection({
     client: z.string(),
     industry: z.string(),
     industryEn: z.string(),
-    location: z.string().optional(),
-    locationEn: z.string().optional(),
     projectSlug: z.string(),
+    /** One sentence for the project list. */
+    teaser: z.string(),
+    teaserEn: z.string(),
+    tags: z.array(z.string()),
+    tagsEn: z.array(z.string()),
+    /** Background colour behind the screenshots. */
+    color: z.string(),
     summary: z.string(),
     summaryEn: z.string(),
     challenge: z.array(z.string()),
@@ -41,6 +46,8 @@ const caseStudiesCollection = defineCollection({
       .default([]),
     order: z.number().default(0),
     wip: z.boolean().default(false),
+    /** Drafts are not listed and get no page. */
+    draft: z.boolean().default(false),
   }),
 });
 

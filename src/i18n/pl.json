@@ -1,50 +1,32 @@
 {
   "common": {
     "newTab": "otwiera się w nowej karcie",
-    "skipLink": "Przejdź do treści"
+    "skipLink": "Przejdź do treści",
+    "toggleTheme": "Zmień motyw na jasny lub ciemny"
   },
   "about": {
-    "heading": "Kim jestem",
+    "heading": "Ponad 10 lat w kodzie",
     "paragraphs": [
-      "Od ponad dziesięciu lat buduję strony i sklepy internetowe. Zaczynałem w agencjach, gdzie pracowałem przy projektach dla takich marek jak Avon, Bank Pekao czy Emirates NBD, a w Wunderman Thompson uczyłem się, jak wygląda praca przy dużych projektach.",
-      "Dziś pomagam głównie lokalnym firmom i sklepom, które chcą być widoczne w Google i sprzedawać przez internet. Wiem, jak wiele zależy od szybkości strony, bo wolna strona to klient, który zamyka kartę.",
-      "Dbam o szybkość strony na telefonie, podstawy SEO i to, żeby odwiedzający wiedział, co zrobić dalej: zadzwonić albo zamówić.",
-      "Pracuję bezpośrednio z Tobą, bez pośredników i przekazywania zlecenia z rąk do rąk. Mieszkam w Ostrowi Mazowieckiej i zdalnie obsługuję klientów z całej Polski."
-    ]
+      "W agencjach pracowałem przy projektach dla banków i dużych marek. Dziś mieszkam w Ostrowi Mazowieckiej i pracuję bezpośrednio z właścicielami firm.",
+      "Rozmawiasz z osobą, która robi Twoją stronę. Przed startem znasz zakres, termin i cenę, a po starcie nadal jestem pod ręką."
+    ],
+    "coaching": "Po godzinach, z pasji, jestem też trenerem personalnym. Więcej na"
   },
   "contact": {
-    "description": "Masz pytania lub chcesz omówić projekt? Skontaktuj się ze mną bezpośrednio lub wypełnij formularz kontaktowy.",
-    "form": {
-      "email": "Adres email",
-      "emailInvalid": "Podaj poprawny adres email",
-      "emailPlaceholder": "jan.kowalski@example.com",
-      "emailRequired": "Adres email jest wymagany",
-      "error": "Wystąpił błąd podczas wysyłania wiadomości. Spróbuj ponownie lub skontaktuj się ze mną bezpośrednio.",
-      "heading": "Formularz kontaktowy",
-      "message": "Wiadomość",
-      "messagePlaceholder": "Opisz swój projekt lub zadaj pytanie...",
-      "messageRequired": "Wiadomość jest wymagana",
-      "name": "Imię i nazwisko",
-      "namePlaceholder": "Jan Kowalski",
-      "nameRequired": "Imię i nazwisko jest wymagane",
-      "submit": "Wyślij wiadomość",
-      "submitting": "Wysyłanie...",
-      "success": "Dziękuję! Twoja wiadomość została wysłana. Odpowiem najszybciej jak to możliwe."
-    },
+    "description": "Masz pytanie albo pomysł na projekt? Zadzwoń, napisz na WhatsApp lub wyślij e-mail.",
     "heading": "Kontakt",
     "info": {
       "email": "Email",
       "heading": "Informacje kontaktowe",
-      "phone": "Telefon",
-      "social": "Sieci społecznościowe"
+      "phone": "Telefon"
     }
   },
   "cta": {
-    "heading": "Porozmawiajmy o Twoim projekcie",
-    "description": "Umów bezpłatną, 20-minutową konsultację. Opowiesz mi o swojej firmie, a ja powiem, co ma sens, ile to mniej więcej kosztuje i od czego zacząć. Bez zobowiązań.",
-    "button": "Bezpłatna konsultacja",
-    "phoneLead": "Wolisz zadzwonić?",
-    "phoneLabel": "Zadzwoń: 666 211 109"
+    "phoneLabel": "Zadzwoń: 666 211 109",
+    "heading": "Porozmawiajmy o Twojej stronie",
+    "description": "20 minut bezpłatnej rozmowy. Powiem, co ma sens, ile to mniej więcej kosztuje i od czego zacząć.",
+    "whatsapp": "Napisz na WhatsApp",
+    "email": "Wyślij e-mail"
   },
   "experience": {
     "heading": "Doświadczenie",
@@ -114,49 +96,61 @@
   "footer": {
     "copyright": "Marcin Gromek. Wszystkie prawa zastrzeżone.",
     "privacyPolicy": "Polityka prywatności",
-    "privacyPolicyHref": "/polityka-prywatnosci",
+    "privacyPolicyHref": "/polityka-prywatnosci/",
     "address": "Ostrów Mazowiecka"
   },
   "hero": {
-    "eyebrow": "Ostrów Mazowiecka · zdalnie w całej Polsce",
-    "name": "Marcin Gromek",
-    "title": "Strony, sklepy i automatyzacje, które oszczędzają czas i zdobywają klientów",
-    "subtitle": "Marcin Gromek. Od ponad 10 lat tworzę strony i sklepy internetowe, dziś głównie dla lokalnych firm. Tłumaczę wszystko po ludzku, bez żargonu.",
-    "ctaPrimary": "Bezpłatna konsultacja",
-    "ctaSecondary": "Zobacz realizacje",
-    "call": "Zadzwoń: 666 211 109",
-    "whatsapp": "Napisz na WhatsApp",
-    "contactLabel": "Szybki kontakt",
-    "portraitAlt": "Marcin Gromek, twórca stron i sklepów internetowych"
+    "title": [
+      "Buduję strony i sklepy",
+      "internetowe dla firm"
+    ],
+    "subtitle": "Jestem Marcin, frontend developer z ponad 10-letnim doświadczeniem. Pracuję z Ostrowi Mazowieckiej dla firm z całej Polski.",
+    "ctaPrimary": "Umów bezpłatną konsultację",
+    "ctaSecondary": "Zobacz realizacje"
   },
   "nav": {
     "contact": "Kontakt",
-    "home": "Start",
-    "portfolio": "Portfolio",
+    "portfolio": "Realizacje",
     "services": "Usługi",
-    "training": "Trening"
+    "label": "Główna",
+    "switchLanguage": "Switch to English",
+    "about": "O mnie"
   },
   "portfolio": {
-    "projectsHeading": "Wszystkie projekty",
-    "agencyHighlights": "Najważniejsze projekty agencyjne obejmują współpracę z markami takimi jak:",
-    "agencyProjects": "Projekty agencyjne",
+    "projectsHeading": "Pozostałe projekty",
     "description": "Wybrane projekty z ponad 10 lat doświadczenia w e-commerce i web development",
-    "independentProjects": "Projekty samodzielne",
-    "specialProjects": "Projekty specjalne",
-    "title": "Portfolio",
-    "viewProject": "Zobacz projekt",
+    "title": "Realizacje",
     "wip": "W realizacji"
   },
   "trust": {
-    "lead": "Pracowałem przy projektach dla marek:",
+    "heading": "Pracowałem przy projektach dla dużych marek",
+    "screenshotAlt": "Strona marki",
     "brands": [
-      "Avon",
-      "Bank Pekao",
-      "Emirates NBD",
-      "PLAY",
-      "Tatuum",
-      "Marilyn",
-      "Cosmedica"
+      {
+        "id": "bank-pekao",
+        "name": "Bank Pekao",
+        "sector": "Bankowość"
+      },
+      {
+        "id": "play",
+        "name": "PLAY",
+        "sector": "Telekomunikacja"
+      },
+      {
+        "id": "emirates-nbd",
+        "name": "Emirates NBD",
+        "sector": "Bankowość, Dubaj"
+      },
+      {
+        "id": "tatuum",
+        "name": "Tatuum",
+        "sector": "Moda"
+      },
+      {
+        "id": "avon",
+        "name": "Avon",
+        "sector": "Kosmetyki"
+      }
     ]
   },
   "process": {
@@ -241,7 +235,6 @@
     "ctaText": "Napisz lub zadzwoń, powiem, co ma sens w Twojej sytuacji."
   },
   "techStack": {
-    "heading": "Czym pracuję",
     "skills": [
       "Shopify",
       "Astro",
@@ -253,122 +246,10 @@
       "Node.js"
     ]
   },
-  "training": {
-    "metaTitle": "Trener personalny Ostrów Mazowiecka – Marcin | gromek.dev",
-    "metaDescription": "Certyfikowany trener personalny i instruktor siłowni w Ostrowi Mazowieckiej. Treningi 1:1, w małych grupach i plany online. Bezpłatna konsultacja na start.",
-    "title": "Trening personalny – Ostrów Mazowiecka",
-    "lead": "Certyfikowany trener personalny i instruktor siłowni. Pomagam zacząć trenować bezpiecznie, poprawić technikę i osiągnąć cel – od redukcji po budowanie siły.",
-    "cta": "Umów bezpłatną konsultację",
-    "about": {
-      "heading": "O mnie",
-      "paragraphs": [
-        "Nazywam się Marcin. Jestem certyfikowanym trenerem personalnym i instruktorem siłowni. Treningi prowadzę na siłowni w Ostrowi Mazowieckiej oraz online.",
-        "Każdą współpracę zaczynam od rozmowy: pytam o cel, doświadczenie treningowe, styl życia i ewentualne dolegliwości. Na tej podstawie układam plan, który da się realnie wpasować w Twój tydzień."
-      ],
-      "qualificationsHeading": "Kwalifikacje",
-      "qualifications": [
-        "Certyfikowany trener personalny",
-        "Certyfikowany instruktor siłowni"
-      ]
-    },
-    "offer": {
-      "heading": "Oferta i cennik",
-      "items": [
-        {
-          "title": "Trening personalny 1:1",
-          "description": "Trening na siłowni w Ostrowi Mazowieckiej, w pełni dopasowany do Ciebie. Nauka techniki, kontrola obciążeń, plan na kolejne tygodnie.",
-          "price": "Cena ustalana indywidualnie"
-        },
-        {
-          "title": "Trening w małej grupie (2–3 osoby)",
-          "description": "Trening z partnerem lub znajomymi – ta sama opieka trenera, niższy koszt na osobę.",
-          "price": "Cena ustalana indywidualnie"
-        },
-        {
-          "title": "Plan treningowy online",
-          "description": "Indywidualny plan treningowy przygotowany po wywiadzie. Zawiera ćwiczenia, serie, powtórzenia i zasady progresji obciążeń.",
-          "price": "Cena ustalana indywidualnie"
-        },
-        {
-          "title": "Konsultacja wideo",
-          "description": "Rozmowa online: omówienie celu, aktualnych treningów i kolejnych kroków.",
-          "price": "Cena ustalana indywidualnie"
-        },
-        {
-          "title": "Bezpłatna konsultacja na start",
-          "description": "Przed pierwszym treningiem rozmawiamy o Twoim celu, doświadczeniu i zdrowiu. Bez zobowiązań.",
-          "price": "0 zł"
-        }
-      ]
-    },
-    "audience": {
-      "heading": "Dla kogo",
-      "items": [
-        {
-          "title": "Początkujący",
-          "description": "Chcesz zacząć chodzić na siłownię, ale nie wiesz, od czego zacząć, i boisz się kontuzji."
-        },
-        {
-          "title": "Redukcja i sylwetka",
-          "description": "Chcesz schudnąć, poprawić wygląd i samopoczucie."
-        },
-        {
-          "title": "Siła i technika",
-          "description": "Trenujesz, ale chcesz ćwiczyć poprawnie i robić postępy w ćwiczeniach takich jak squat, deadlift czy bench press."
-        }
-      ]
-    },
-    "process": {
-      "heading": "Jak wygląda współpraca",
-      "steps": [
-        {
-          "title": "Bezpłatna konsultacja",
-          "description": "Poznajemy się, ustalamy cel i możliwości."
-        },
-        {
-          "title": "Wywiad i plan",
-          "description": "Zbieram informacje o zdrowiu, doświadczeniu i dostępnym czasie, wyznaczamy cele krótko- i długoterminowe."
-        },
-        {
-          "title": "Treningi",
-          "description": "Pracujemy nad techniką i stopniowo zwiększamy obciążenia."
-        },
-        {
-          "title": "Kontrola postępów",
-          "description": "Regularnie sprawdzamy efekty i w razie potrzeby zmieniamy plan."
-        }
-      ]
-    },
-    "faq": {
-      "heading": "Najczęstsze pytania",
-      "items": [
-        {
-          "question": "Nigdy nie ćwiczyłem/am. Czy to dla mnie?",
-          "answer": "Tak. Plan dopasowuję do aktualnych możliwości, a pierwsze treningi skupiają się na nauce techniki."
-        },
-        {
-          "question": "Co jeśli coś mnie boli albo mam kontuzję?",
-          "answer": "Powiedz o tym na konsultacji. Przy problemach zdrowotnych poproszę o zgodę lekarza lub fizjoterapeuty i dostosuję ćwiczenia."
-        },
-        {
-          "question": "Czy mogę trenować online, jeśli nie mieszkam w Ostrowi Mazowieckiej?",
-          "answer": "Tak – plan treningowy online i konsultacja wideo są dostępne niezależnie od miejsca zamieszkania."
-        }
-      ]
-    },
-    "ctaHeading": "Zacznij od bezpłatnej konsultacji",
-    "ctaText": "Porozmawiamy o Twoim celu, doświadczeniu i zdrowiu. Bez zobowiązań."
-  },
   "caseStudies": {
-    "kicker": "Realizacja",
     "metricsNote": "Pomiar Lighthouse, wersja mobilna, pojedynczy test z 4 grudnia 2026 r.",
-    "heading": "Case studies",
-    "intro": "Wybrane realizacje opisane od strony biznesu: z jakim problemem przyszedł klient, co zrobiłem i jak to działa w praktyce.",
-    "readMore": "Zobacz realizację",
-    "backToPortfolio": "Wróć do portfolio",
-    "client": "Klient",
+    "backToPortfolio": "Wszystkie realizacje",
     "industry": "Branża",
-    "location": "Lokalizacja",
     "visitSite": "Odwiedź stronę",
     "challenge": "Wyzwanie",
     "solution": "Rozwiązanie",
@@ -378,7 +259,35 @@
     "wip": "W realizacji",
     "ctaHeading": "Chcesz podobny efekt dla swojej firmy?",
     "ctaText": "Opowiedz mi o swojej firmie. Odpowiem, co da się zrobić i ile to potrwa.",
-    "ctaButton": "Bezpłatna konsultacja",
-    "titleSuffix": "realizacja | Marcin Gromek"
+    "titleSuffix": "realizacja | Marcin Gromek",
+    "next": "Zobacz też"
+  },
+  "help": {
+    "heading": "W czym mogę pomóc",
+    "more": "Zobacz pełną ofertę",
+    "web": {
+      "title": "Strony i sklepy",
+      "text": "Szybkie na telefonie, widoczne w Google i proste w utrzymaniu. Z płatnościami i kurierami, jeśli sprzedajesz."
+    },
+    "ads": {
+      "title": "Reklamy i grafika",
+      "text": "Google Ads, logo, wizytówki, bannery i montaż wideo w jednym stylu ze stroną.",
+      "label": "Przykład reklamy w Google",
+      "headline": "Barber Ostrów Mazowiecka",
+      "body": "Wybierz godzinę i zarezerwuj wizytę online, bez dzwonienia."
+    },
+    "automation": {
+      "title": "Automatyzacje",
+      "text": "Klient rezerwuje przez stronę, a termin sam wpada do Twojego kalendarza. Zobacz na przykładzie.",
+      "legend": "Wybierz godzinę",
+      "calendar": "Twój kalendarz",
+      "empty": "Tu pojawi się nowa wizyta.",
+      "booked": "Nowa wizyta",
+      "confirmed": "Dodano do kalendarza. Klient dostał potwierdzenie."
+    },
+    "tech": {
+      "title": "Technologie",
+      "text": "Dobieram je do firmy, nie odwrotnie."
+    }
   }
 }

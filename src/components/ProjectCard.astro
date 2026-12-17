@@ -11,91 +11,122 @@ interface Props {
   wip?: boolean;
 }
 
-const { title, description, url, technologies, image, locale, wip } =
-  Astro.props;
+const { title, description, url, technologies, image, locale, wip } = Astro.props;
 const t = getTranslations(locale as "pl" | "en");
+const alt = locale === "pl" ? `Zrzut ekranu strony ${title}` : `Screenshot of ${title}`;
 ---
 
-<article
-  class="group bg-background rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 motion-safe:hover:-translate-y-1 motion-safe:transition-transform motion-safe:duration-200 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-secondary has-[a:focus-visible]:shadow-xl motion-safe:has-[a:focus-visible]:-translate-y-1"
->
-  <a
-    href={url}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="block active:scale-[0.99] focus-visible:outline-none"
-  >
-    <div class="aspect-video bg-text/10 relative overflow-hidden">
-      {
-        wip && (
-          <div class="absolute top-3 left-3 z-10 px-2 py-1 text-xs font-bold bg-amber-400 text-amber-900 rounded-md shadow-sm uppercase tracking-wide">
-            {t.portfolio?.wip ?? "WIP"}
-          </div>
-        )
-      }
+<article class="card">
+  <a href={url} target="_blank" rel="noopener noreferrer">
+    <div class="media">
+      {wip && <span class="chip wip">{t.portfolio.wip}</span>}
       {image ? (
-        <img
-          src={image}
-          alt={`Screenshot of ${title}`}
-          class="w-full h-full object-cover object-top group-hover:scale-105 group-has-[a:focus-visible]:scale-105 transition-transform duration-300"
-          loading="lazy"
-          width="800"
-          height="450"
-        />
+        <img src={image} alt={alt} loading="lazy" width="800" height="450" />
       ) : (
-        <div class="w-full h-full flex items-center justify-center text-text/20">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
+        <div class="placeholder" aria-hidden="true"></div>
       )}
-      <div
-        class="absolute inset-0 bg-linear-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100 transition-opacity duration-300"
-      >
-      </div>
     </div>
 
-    <div class="p-6">
-      <h3
-        class="text-xl font-bold text-text mb-2 group-hover:text-primary group-has-[a:focus-visible]:text-primary transition-colors"
-      >
-        {title}
-      </h3>
-
-      <p class="text-text/60 mb-4 line-clamp-3">
-        {description}
-      </p>
-
-      <div class="flex flex-wrap gap-2">
-        {
-          technologies.map((tech) => (
-            <span class="px-3 py-1 text-xs font-medium bg-text/10 text-text/70 rounded-full">
-              {tech}
-            </span>
-          ))
-        }
-      </div>
-
-      <div class="mt-4 flex items-center text-primary font-medium">
-        <span class="group-hover:mr-2 group-has-[a:focus-visible]:mr-2 group-has-[a:focus-visible]:underline transition-all"
-          >{
-            t.portfolio?.viewProject ? t.portfolio.viewProject : "View project"
-          }</span
-        >
-        <svg
-          class="w-4 h-4 opacity-0 group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100 transition-opacity"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-        </svg>
-      </div>
+    <div class="body">
+      <h3>{title}</h3>
+      <p class="text-muted">{description}</p>
+      <ul class="chips">
+        {technologies.map((tech) => <li class="chip">{tech}</li>)}
+      </ul>
     </div>
+    <span class="sr-only">({t.common.newTab})</span>
   </a>
 </article>
+
+<style>
+  .card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+    transition: border-color 0.2s, translate 0.3s var(--ease-spring);
+
+    &:hover,
+    &:has(a:focus-visible) {
+      border-color: var(--primary);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover {
+        translate: 0 -0.25rem;
+      }
+    }
+
+    &:has(a:focus-visible) {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+  }
+
+  a {
+    display: block;
+    height: 100%;
+    color: inherit;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--raised);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: scale 0.4s var(--ease-spring);
+    }
+  }
+
+  .card:hover img {
+    scale: 1.04;
+  }
+
+  .wip {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--panel);
+    color: var(--text);
+  }
+
+  .placeholder {
+    width: 100%;
+    height: 100%;
+  }
+
+  .body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

@@ -3,9 +3,12 @@ title: "Perfokno"
 client: "Perfokno"
 industry: "Serwis napraw okien"
 industryEn: "Window repair service"
-location: "Warszawa i Mazowsze"
-locationEn: "Warsaw and Mazovia"
 projectSlug: "perfokno"
+teaser: "Strona serwisu okien, z której łatwo zadzwonić."
+teaserEn: "A window repair site that makes calling easy."
+tags: ["Strona firmowa"]
+tagsEn: ["Business site"]
+color: "#5a7fa8"
 summary: "Strona dla serwisu okien PCV i drewnianych, która ma jedno zadanie: jasno pokazać, co naprawiają, i ułatwić telefon."
 summaryEn: "A website for a PCV and wooden window repair service, built to show clearly what they fix and make calling them easy."
 challenge:
@@ -38,4 +41,5 @@ metrics:
   - { label: "Dobre praktyki", labelEn: "Best practices", value: "100/100" }
   - { label: "Przesunięcia układu (CLS)", labelEn: "Layout shift (CLS)", value: "0.002" }
 order: 5
+draft: true
 ---

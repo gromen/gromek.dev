@@ -13,14 +13,14 @@ const translations = {
     accept: 'Akceptuję',
     reject: 'Tylko niezbędne',
     privacyPolicy: 'Polityka prywatności',
-    privacyPolicyHref: '/polityka-prywatnosci',
+    privacyPolicyHref: '/polityka-prywatnosci/',
   },
   en: {
     message: 'This site uses cookies for analytics purposes.',
     accept: 'Accept',
     reject: 'Only necessary',
     privacyPolicy: 'Privacy policy',
-    privacyPolicyHref: '/en/privacy-policy',
+    privacyPolicyHref: '/en/privacy-policy/',
   },
 } as const;
 
@@ -32,51 +32,78 @@ const t = translations[locale];
   role="region"
   aria-label={locale === 'pl' ? 'Zgoda na pliki cookies' : 'Cookie consent'}
   aria-live="polite"
-  style="display:none;will-change:transform"
-  class="fixed bottom-0 left-0 right-0 z-50 border-t border-text/10 bg-background/85 backdrop-blur-md"
+  style="display:none"
 >
-  <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-sm text-text/70">
-        {t.message}{' '}
-        <a
-          href={t.privacyPolicyHref}
-          class="underline underline-offset-2 decoration-gray-400 hover:decoration-gray-700 dark:decoration-gray-500 dark:hover:decoration-gray-300 transition-[text-decoration-color] duration-150"
-        >
-          {t.privacyPolicy}
-        </a>
-      </p>
-      <div class="flex shrink-0 gap-2">
-        <button
-          id="cookie-consent-reject"
-          type="button"
-          class="rounded-md border border-text/10 bg-transparent px-3 py-1.5 text-sm font-medium text-text/70 hover:bg-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150"
-        >
-          {t.reject}
-        </button>
-        <button
-          id="cookie-consent-accept"
-          type="button"
-          class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-background hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150"
-        >
-          {t.accept}
-        </button>
-      </div>
-    </div>
+  <p>
+    {t.message}{' '}
+    <a href={t.privacyPolicyHref}>{t.privacyPolicy}</a>
+  </p>
+  <div class="actions">
+    <button id="cookie-consent-reject" type="button" class="btn">{t.reject}</button>
+    <button id="cookie-consent-accept" type="button" class="btn">{t.accept}</button>
   </div>
 </div>
 
 <style>
   #cookie-consent-bar {
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    position: fixed;
+    z-index: 30;
+    /* Sits above the bottom navigation dock (about 5rem) on phones */
+    inset: auto 0.75rem calc(5.75rem + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.18);
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: transform 300ms var(--ease-spring), opacity 300ms;
+
+    @media (width >= 48rem) {
+      inset: auto 1.5rem 1.5rem auto;
+      width: min(26rem, calc(100% - 3rem));
+    }
 
     &.is-visible {
-      transform: translateY(0) !important;
+      opacity: 1;
+      transform: translateY(0);
     }
 
     &.is-hidden {
-      transform: translateY(100%) !important;
+      opacity: 0;
+      transform: translateY(1rem);
     }
+
+    p {
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 1rem;
   }
 </style>
 
@@ -103,7 +130,7 @@ const t = translations[locale];
       const rejectBtn = document.getElementById('cookie-consent-reject');
       let dismissed = false;
 
-      bar.style.display = 'block';
+      bar.style.display = 'grid';
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -119,11 +146,8 @@ const t = translations[locale];
         setConsent(value);
         bar.classList.remove('is-visible');
         bar.classList.add('is-hidden');
-        bar.addEventListener(
-          'transitionend',
-          () => { bar.style.display = 'none'; },
-          { once: true }
-        );
+        // A timer, not transitionend: with reduced motion there is no transition to wait for.
+        setTimeout(() => { bar.style.display = 'none'; }, 300);
       }
 
       if (acceptBtn) {

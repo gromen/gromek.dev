@@ -4,6 +4,11 @@ client: "Parys Saint-Barber"
 industry: "Barbershop"
 industryEn: "Barbershop"
 projectSlug: "parysbarber"
+teaser: "Rezerwacja wizyt online, która sama trafia do Kalendarza Google."
+teaserEn: "Online booking that goes straight into Google Calendar."
+tags: ["Rezerwacje", "Kalendarz Google"]
+tagsEn: ["Booking", "Google Calendar"]
+color: "#2c5fa8"
 summary: "Strona barbera z rezerwacją online przez całą dobę. Nowa wizyta sama trafia do Kalendarza Google barbera, a klient dostaje potwierdzenie e-mailem."
 summaryEn: "A barber's site with online booking around the clock. New appointments go straight into the barber's Google Calendar, and the customer gets an email confirmation."
 challenge:
@@ -36,5 +41,5 @@ metrics:
   - { label: "Wydajność (mobile)", labelEn: "Performance (mobile)", value: "82/100" }
   - { label: "SEO (Lighthouse)", labelEn: "SEO (Lighthouse)", value: "92/100" }
   - { label: "Przesunięcia układu (CLS)", labelEn: "Layout shift (CLS)", value: "0" }
-order: 3
+order: 1
 ---

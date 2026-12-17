@@ -3,9 +3,12 @@ title: "Diamond Touch Studio"
 client: "Diamond Touch Studio"
 industry: "Detailing samochodowy"
 industryEn: "Car detailing"
-location: "Ostrów Mazowiecka"
-locationEn: "Ostrów Mazowiecka"
 projectSlug: "diamond-touch-studio"
+teaser: "Portfolio studia detailingu z Ostrowi Mazowieckiej."
+teaserEn: "A portfolio for a detailing studio in Ostrów Mazowiecka."
+tags: ["Strona firmowa", "Galeria"]
+tagsEn: ["Business site", "Gallery"]
+color: "#3f8fa6"
 summary: "Strona dla studia detailingu, na której oferta i galeria realizacji pokazują jakość pracy, zanim klient wejdzie do warsztatu."
 summaryEn: "A site for a detailing studio where the offer and project gallery show the quality of the work before the customer ever walks in."
 challenge:
@@ -38,4 +41,5 @@ metrics:
   - { label: "SEO (Lighthouse)", labelEn: "SEO (Lighthouse)", value: "92/100" }
   - { label: "Przesunięcia układu (CLS)", labelEn: "Layout shift (CLS)", value: "0" }
 order: 4
+draft: true
 ---

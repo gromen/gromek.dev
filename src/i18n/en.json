@@ -1,50 +1,32 @@
 {
   "common": {
     "newTab": "opens in a new tab",
-    "skipLink": "Skip to main content"
+    "skipLink": "Skip to main content",
+    "toggleTheme": "Switch between light and dark theme"
   },
   "about": {
-    "heading": "Who I am",
+    "heading": "Over 10 years in code",
     "paragraphs": [
-      "I have been building websites and online stores for over ten years. I started in agencies, working on projects for brands such as Avon, Bank Pekao and Emirates NBD, and at Wunderman Thompson I learned what work on large projects looks like.",
-      "Today I mostly help local businesses and shops that want to be found on Google and sell online. I know how much depends on speed, because a slow site is a customer closing the tab.",
-      "I look after how fast the site feels on a phone, the SEO basics and making sure visitors know what to do next: call or order.",
-      "I work directly with you, with no middlemen and no passing the job from hand to hand. I live in Ostrów Mazowiecka and work remotely with clients across Poland."
-    ]
+      "In agencies I worked on projects for banks and major brands. Today I live in Ostrów Mazowiecka and work directly with business owners.",
+      "You talk to the person who builds your site. You know the scope, timeline and price before we start, and I am still around after launch."
+    ],
+    "coaching": "Outside of work I am also a personal trainer, purely out of passion. More at"
   },
   "contact": {
-    "description": "Have a question or want to discuss a project? Contact me directly or fill out the contact form.",
-    "form": {
-      "email": "Email address",
-      "emailInvalid": "Please enter a valid email address",
-      "emailPlaceholder": "john.doe@example.com",
-      "emailRequired": "Email address is required",
-      "error": "An error occurred while sending the message. Please try again or contact me directly.",
-      "heading": "Contact Form",
-      "message": "Message",
-      "messagePlaceholder": "Describe your project or ask a question...",
-      "messageRequired": "Message is required",
-      "name": "Full name",
-      "namePlaceholder": "John Doe",
-      "nameRequired": "Full name is required",
-      "submit": "Send message",
-      "submitting": "Sending...",
-      "success": "Thank you! Your message has been sent. I'll get back to you as soon as possible."
-    },
+    "description": "Have a question or a project in mind? Call me, message me on WhatsApp or send an email.",
     "heading": "Contact",
     "info": {
       "email": "Email",
       "heading": "Contact Information",
-      "phone": "Phone",
-      "social": "Social Media"
+      "phone": "Phone"
     }
   },
   "cta": {
-    "heading": "Let's talk about your project",
-    "description": "Book a free 20-minute consultation. Tell me about your business and I will tell you what makes sense, roughly what it costs and where to start. No strings attached.",
-    "button": "Free consultation",
-    "phoneLead": "Prefer to call?",
-    "phoneLabel": "Call: +48 666 211 109"
+    "phoneLabel": "Call: +48 666 211 109",
+    "heading": "Let's talk about your website",
+    "description": "A free 20-minute call. I will tell you what makes sense, roughly what it costs and where to start.",
+    "whatsapp": "Message on WhatsApp",
+    "email": "Send an email"
   },
   "experience": {
     "heading": "Experience",
@@ -114,49 +96,61 @@
   "footer": {
     "copyright": "Marcin Gromek. All rights reserved.",
     "privacyPolicy": "Privacy policy",
-    "privacyPolicyHref": "/en/privacy-policy",
+    "privacyPolicyHref": "/en/privacy-policy/",
     "address": "Ostrów Mazowiecka, Poland"
   },
   "hero": {
-    "eyebrow": "Ostrów Mazowiecka · remote across Poland",
-    "name": "Marcin Gromek",
-    "title": "Websites, online stores and automations that save time and win customers",
-    "subtitle": "Marcin Gromek. For over 10 years I have been building websites and online stores, today mostly for local businesses. I explain everything in plain language, no jargon.",
-    "ctaPrimary": "Free consultation",
-    "ctaSecondary": "See my work",
-    "call": "Call: +48 666 211 109",
-    "whatsapp": "Message on WhatsApp",
-    "contactLabel": "Quick contact",
-    "portraitAlt": "Marcin Gromek, website and online store developer"
+    "title": [
+      "I build websites and",
+      "stores for businesses"
+    ],
+    "subtitle": "I'm Marcin, a frontend developer with over 10 years of experience. I work from Ostrów Mazowiecka with companies across Poland.",
+    "ctaPrimary": "Book a free consultation",
+    "ctaSecondary": "See my work"
   },
   "nav": {
     "contact": "Contact",
-    "home": "Home",
-    "portfolio": "Portfolio",
+    "portfolio": "Work",
     "services": "Services",
-    "training": "Training"
+    "label": "Main",
+    "switchLanguage": "Przełącz na polski",
+    "about": "About"
   },
   "portfolio": {
-    "projectsHeading": "All projects",
-    "agencyHighlights": "Key agency projects include collaborations with brands such as:",
-    "agencyProjects": "Agency Projects",
+    "projectsHeading": "Other projects",
     "description": "Selected projects from over 10 years of experience in e-commerce and web development",
-    "independentProjects": "Independent Projects",
-    "specialProjects": "Special Projects",
-    "title": "Portfolio",
-    "viewProject": "View project",
+    "title": "Work",
     "wip": "In progress"
   },
   "trust": {
-    "lead": "I have worked on projects for brands including:",
+    "heading": "I have worked on projects for major brands",
+    "screenshotAlt": "Website of",
     "brands": [
-      "Avon",
-      "Bank Pekao",
-      "Emirates NBD",
-      "PLAY",
-      "Tatuum",
-      "Marilyn",
-      "Cosmedica"
+      {
+        "id": "bank-pekao",
+        "name": "Bank Pekao",
+        "sector": "Banking"
+      },
+      {
+        "id": "play",
+        "name": "PLAY",
+        "sector": "Telecoms"
+      },
+      {
+        "id": "emirates-nbd",
+        "name": "Emirates NBD",
+        "sector": "Banking, Dubai"
+      },
+      {
+        "id": "tatuum",
+        "name": "Tatuum",
+        "sector": "Fashion"
+      },
+      {
+        "id": "avon",
+        "name": "Avon",
+        "sector": "Cosmetics"
+      }
     ]
   },
   "process": {
@@ -241,7 +235,6 @@
     "ctaText": "Write or call: I'll tell you what makes sense in your situation."
   },
   "techStack": {
-    "heading": "What I work with",
     "skills": [
       "Shopify",
       "Astro",
@@ -253,122 +246,10 @@
       "Node.js"
     ]
   },
-  "training": {
-    "metaTitle": "Personal Trainer Ostrów Mazowiecka - Marcin | gromek.dev",
-    "metaDescription": "Certified personal trainer and gym instructor in Ostrów Mazowiecka. 1:1 sessions, small-group training and online plans. Free consultation to get started.",
-    "title": "Personal training - Ostrów Mazowiecka",
-    "lead": "Certified personal trainer and gym instructor. I help you start training safely, improve your technique and reach your goal - from fat loss to building strength.",
-    "cta": "Book a free consultation",
-    "about": {
-      "heading": "About me",
-      "paragraphs": [
-        "My name is Marcin. I am a certified personal trainer and gym instructor. I coach at a gym in Ostrów Mazowiecka and online.",
-        "Every collaboration starts with a conversation: I ask about your goal, training experience, lifestyle and any aches or injuries. Based on that, I build a plan that realistically fits into your week."
-      ],
-      "qualificationsHeading": "Qualifications",
-      "qualifications": [
-        "Certified personal trainer",
-        "Certified gym instructor"
-      ]
-    },
-    "offer": {
-      "heading": "Services and pricing",
-      "items": [
-        {
-          "title": "1:1 personal training",
-          "description": "A session at the gym in Ostrów Mazowiecka, fully tailored to you. Technique coaching, load management and a plan for the weeks ahead.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Small-group training (2-3 people)",
-          "description": "Train with a partner or friends - the same coaching attention at a lower cost per person.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Online training plan",
-          "description": "A personalised training plan prepared after an initial interview. It includes exercises, sets, reps and progression guidelines.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Video consultation",
-          "description": "An online call to discuss your goal, your current training and the next steps.",
-          "price": "Price on request"
-        },
-        {
-          "title": "Free starter consultation",
-          "description": "Before the first session we talk about your goal, experience and health. No strings attached.",
-          "price": "Free"
-        }
-      ]
-    },
-    "audience": {
-      "heading": "Who it is for",
-      "items": [
-        {
-          "title": "Beginners",
-          "description": "You want to start going to the gym, but you do not know where to begin and you are worried about getting injured."
-        },
-        {
-          "title": "Fat loss and physique",
-          "description": "You want to lose weight, look better and feel better."
-        },
-        {
-          "title": "Strength and technique",
-          "description": "You already train, but you want to move correctly and make progress in lifts such as the squat, deadlift and bench press."
-        }
-      ]
-    },
-    "process": {
-      "heading": "How we work together",
-      "steps": [
-        {
-          "title": "Free consultation",
-          "description": "We get to know each other and set your goal and what is realistic."
-        },
-        {
-          "title": "Interview and plan",
-          "description": "I gather information about your health, experience and available time, and we set short- and long-term goals."
-        },
-        {
-          "title": "Training sessions",
-          "description": "We work on technique and gradually increase the load."
-        },
-        {
-          "title": "Progress checks",
-          "description": "We regularly review your results and adjust the plan when needed."
-        }
-      ]
-    },
-    "faq": {
-      "heading": "Frequently asked questions",
-      "items": [
-        {
-          "question": "I have never trained before. Is this for me?",
-          "answer": "Yes. I tailor the plan to your current abilities, and the first sessions focus on learning technique."
-        },
-        {
-          "question": "What if something hurts or I have an injury?",
-          "answer": "Tell me about it during the consultation. If you have health issues, I will ask for clearance from your doctor or physiotherapist and adapt the exercises."
-        },
-        {
-          "question": "Can I train online if I do not live in Ostrów Mazowiecka?",
-          "answer": "Yes - the online training plan and the video consultation are available wherever you live."
-        }
-      ]
-    },
-    "ctaHeading": "Start with a free consultation",
-    "ctaText": "We will talk about your goal, experience and health. No strings attached."
-  },
   "caseStudies": {
-    "kicker": "Case study",
     "metricsNote": "Lighthouse, mobile, single test run on 4 December 2026.",
-    "heading": "Case studies",
-    "intro": "Selected projects told from the business side: the problem the client came with, what I did and how it works in practice.",
-    "readMore": "See the case study",
-    "backToPortfolio": "Back to portfolio",
-    "client": "Client",
+    "backToPortfolio": "All work",
     "industry": "Industry",
-    "location": "Location",
     "visitSite": "Visit the site",
     "challenge": "Challenge",
     "solution": "Solution",
@@ -378,7 +259,35 @@
     "wip": "Work in progress",
     "ctaHeading": "Want a similar result for your business?",
     "ctaText": "Tell me about your business. I will tell you what can be done and how long it takes.",
-    "ctaButton": "Free consultation",
-    "titleSuffix": "case study | Marcin Gromek"
+    "titleSuffix": "case study | Marcin Gromek",
+    "next": "More work"
+  },
+  "help": {
+    "heading": "How I can help",
+    "more": "See all services",
+    "web": {
+      "title": "Websites and stores",
+      "text": "Fast on a phone, visible on Google and simple to maintain. With payments and couriers if you sell online."
+    },
+    "ads": {
+      "title": "Ads and graphics",
+      "text": "Google Ads, logos, business cards, banners and video editing, all in one style with your site.",
+      "label": "Example Google ad",
+      "headline": "Barber Ostrów Mazowiecka",
+      "body": "Pick a time and book your visit online, no call needed."
+    },
+    "automation": {
+      "title": "Automation",
+      "text": "A customer books on your site and the appointment lands in your calendar by itself. Try the example.",
+      "legend": "Pick a time",
+      "calendar": "Your calendar",
+      "empty": "The new appointment will show up here.",
+      "booked": "New appointment",
+      "confirmed": "Added to the calendar. The customer got a confirmation."
+    },
+    "tech": {
+      "title": "Technologies",
+      "text": "I match them to the business, not the other way round."
+    }
   }
 }

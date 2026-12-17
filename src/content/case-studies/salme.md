@@ -3,9 +3,12 @@ title: "Salme"
 client: "Salme"
 industry: "Sklep internetowy z odzieżą"
 industryEn: "Online clothing store"
-location: "Małopolska"
-locationEn: "Lesser Poland"
 projectSlug: "salme"
+teaser: "Sklep z płaszczami, w którym klientka sama zamawia krótszy rękaw."
+teaserEn: "A coat store where customers order a shorter sleeve themselves."
+tags: ["Shopify", "Personalizacja"]
+tagsEn: ["Shopify", "Personalisation"]
+color: "#d9b892"
 summary: "Personalizacja płaszczy w sklepie Shopify: klient sam zamawia skrócenie lub wydłużenie rękawa i długości, a dopłata trafia do koszyka razem z produktem."
 summaryEn: "Coat personalisation in a Shopify store: customers order a shorter or longer sleeve or length themselves, and the surcharge goes into the cart with the product."
 challenge:
@@ -32,6 +35,6 @@ resultsEn:
   - "The store is live at salme.pl and I continue to develop its theme."
 technologies: ["Shopify", "Liquid", "TypeScript", "JavaScript", "CSS"]
 metrics: []
-order: 1
+order: 2
 wip: true
 ---

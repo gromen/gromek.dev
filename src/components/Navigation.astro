@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
+import logo from '../assets/logo.webp';
 import type { Locale } from '../i18n/utils';
 import { getTranslations, getLocalizedPath, getCounterpartPath, isCaseStudyPath } from '../i18n/utils';
 
@@ -8,234 +10,140 @@ interface Props {
   currentPath?: string;
 }
 
-const { locale, currentPath = '' } = Astro.props;
+const { locale, currentPath: path = '' } = Astro.props;
+const currentPath = path.endsWith('/') ? path : `${path}/`;
 const t = getTranslations(locale);
+const isPl = locale === 'pl';
 
-const otherLocale: Locale = locale === 'pl' ? 'en' : 'pl';
-
+const otherLocale: Locale = isPl ? 'en' : 'pl';
 const langSwitchUrl = getCounterpartPath(currentPath) ?? getLocalizedPath(otherLocale, '/');
-const onCaseStudy = isCaseStudyPath(currentPath);
 
 const navItems = [
-  { href: getLocalizedPath(locale, '/'), label: t.nav.home },
-  { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio, current: onCaseStudy },
-  { href: getLocalizedPath(locale, locale === 'pl' ? '/uslugi' : '/services'), label: t.nav.services },
-  { href: getLocalizedPath(locale, locale === 'pl' ? '/trening-personalny' : '/personal-training'), label: t.nav.training },
-  { href: getLocalizedPath(locale, locale === 'pl' ? '/kontakt' : '/contact'), label: t.nav.contact },
+  { href: getLocalizedPath(locale, '/portfolio'), label: t.nav.portfolio, current: isCaseStudyPath(currentPath) },
+  { href: getLocalizedPath(locale, isPl ? '/uslugi' : '/services'), label: t.nav.services },
+  { href: `${getLocalizedPath(locale, '/')}#o-mnie`, label: t.nav.about },
+  { href: getLocalizedPath(locale, isPl ? '/kontakt' : '/contact'), label: t.nav.contact },
 ];
 ---
 
-<!-- Spacer to offset fixed nav -->
-<div class="h-20 sm:h-24" aria-hidden="true"></div>
-
-<nav
-  id="main-nav"
-  class="fixed top-3 sm:top-4 left-3 right-3 sm:left-4 sm:right-4 z-50 mx-auto max-w-7xl rounded-2xl border border-text/10 bg-background/70 backdrop-blur-xl shadow-lg shadow-background/20"
->
-  <div class="px-4 sm:px-6">
-    <div class="flex items-center justify-between h-14 sm:h-16">
-      <!-- Logo + desktop links -->
-      <div class="flex items-center gap-6 sm:gap-8">
-        <a href={getLocalizedPath(locale, '/')} class="flex items-center" aria-label="Marcin Gromek - strona główna">
-          <img src="/mg_logo_trans.png" alt="MG" width="40" height="40" class="h-9 sm:h-10 w-auto" />
-        </a>
-        <div class="hidden md:flex gap-1">
-          {navItems.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                'px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150',
-                (item.href === currentPath || item.current)
-                  ? 'bg-text/10 text-text'
-                  : 'text-text/70 hover:text-text hover:bg-text/5',
-              ]}
-              aria-current={(item.href === currentPath || item.current) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- Right side: lang switch, theme toggle, mobile hamburger -->
-      <div class="flex items-center gap-1 sm:gap-2">
-        <a
-          href={langSwitchUrl}
-          class="px-3 py-2 rounded-lg text-sm font-medium text-text/70 hover:text-text hover:bg-text/5 transition-colors duration-150 uppercase"
-          aria-label={`Switch to ${otherLocale}`}
-        >
-          {otherLocale}
-        </a>
-        <ThemeToggle />
-
-        <!-- Mobile menu button -->
-        <button
-          type="button"
-          class="md:hidden p-2.5 rounded-lg hover:bg-text/5 transition-colors duration-150"
-          aria-label="Toggle mobile menu"
-          id="mobile-menu-button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <span class="hamburger flex flex-col justify-center items-center w-6 h-6 gap-[5px]" aria-hidden="true">
-            <span class="bar block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center"></span>
-            <span class="bar block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center"></span>
-            <span class="bar block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center"></span>
-          </span>
-        </button>
-      </div>
+<header class="top">
+  <div class="bar site-container">
+    <a class="name" href={getLocalizedPath(locale, '/')} aria-current={['/', '/en/'].includes(currentPath) ? 'page' : undefined}>
+      <Image src={logo} alt="" width={52} densities={[1, 2]} loading="eager" />
+      Marcin Gromek
+    </a>
+    <div class="tools">
+      <a class="btn lang" href={langSwitchUrl} hreflang={otherLocale} lang={otherLocale} aria-label={t.nav.switchLanguage}>
+        {otherLocale.toUpperCase()}
+      </a>
+      <ThemeToggle locale={locale} />
     </div>
   </div>
+</header>
 
-  <!-- Mobile menu (expands within floating container) -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-text/10">
-    <div class="px-3 pt-2 pb-3 space-y-1">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            'block px-3 py-2.5 rounded-lg text-base font-medium transition-colors duration-150',
-            (item.href === currentPath || item.current)
-              ? 'bg-text/10 text-text'
-              : 'text-text/70 hover:text-text hover:bg-text/5',
-          ]}
-          aria-current={(item.href === currentPath || item.current) ? 'page' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </div>
-  </div>
+<!-- In the middle of the top bar on wide screens, a dock at the bottom on phones -->
+<nav class="pill" aria-label={t.nav.label}>
+  {navItems.map((item) => (
+    <a href={item.href} aria-current={item.href === currentPath || item.current ? 'page' : undefined}>
+      {item.label}
+    </a>
+  ))}
 </nav>
 
 <style>
-  /* Entrance animation */
-  #main-nav {
-    animation: nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: 0.75rem;
   }
 
-  @keyframes nav-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-12px);
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4rem;
+    padding-inline: clamp(0.6rem, 3vw, 0.9rem) 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--panel) 86%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.4rem, 2vw, 0.7rem);
+    font-size: clamp(0.95rem, 4.6vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+
+    img {
+      width: auto;
+      height: 2.6rem;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+  }
+
+  .tools {
+    display: flex;
+    flex: none;
+    gap: 0.4rem;
+
+    @media (width < 22.5rem) {
+      gap: 0.25rem;
+
+      :global(.btn) {
+        width: 2.75rem;
+        min-height: 2.75rem;
+      }
     }
   }
 
-  /* Hide/show on scroll */
-  #main-nav {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  .lang {
+    width: 3rem;
+    padding: 0;
+    font-size: 0.95rem;
+  }
 
-    &.nav-hidden {
-      transform: translateY(-120%);
-      opacity: 0;
+  .pill {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 1rem;
+    display: flex;
+    width: fit-content;
+    max-width: calc(100% - 1rem);
+    margin-inline: auto;
+    padding: 0.3rem;
+    border: 1px solid var(--line);
+    border-radius: 99rem;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+
+    a {
+      padding: 0.65rem clamp(0.6rem, 3vw, 1.1rem);
+      border-radius: 99rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: color 0.2s, background-color 0.2s;
+
+      &:hover,
+      &[aria-current] {
+        background: var(--raised);
+        color: var(--text);
+      }
     }
-  }
 
-  /* Hamburger → X */
-  #mobile-menu-button.is-open .bar:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  #mobile-menu-button.is-open .bar:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  #mobile-menu-button.is-open .bar:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* Menu slide-down */
-  #mobile-menu:not(.hidden) {
-    animation: menu-slide 0.2s ease-out;
-  }
-
-  /* Stagger links */
-  #mobile-menu:not(.hidden) a {
-    animation: fade-up 0.25s ease-out both;
-
-    &:nth-child(1) { animation-delay: 0.05s; }
-    &:nth-child(2) { animation-delay: 0.10s; }
-    &:nth-child(3) { animation-delay: 0.15s; }
-    &:nth-child(4) { animation-delay: 0.20s; }
-    &:nth-child(5) { animation-delay: 0.25s; }
-  }
-
-  @keyframes menu-slide {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #main-nav,
-    #mobile-menu:not(.hidden),
-    #mobile-menu:not(.hidden) a {
-      animation: none;
-    }
-    #main-nav {
-      transition: none;
-    }
-    .bar {
-      transition: none;
+    @media (width >= 48rem) {
+      inset: 1.05rem 0 auto;
+      border-color: transparent;
+      background: none;
+      backdrop-filter: none;
+      box-shadow: none;
     }
   }
 </style>
-
-<script>
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const nav = document.getElementById('main-nav');
-
-  // Mobile menu toggle
-  mobileMenuButton?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
-    const isOpen = !mobileMenu?.classList.contains('hidden');
-    mobileMenuButton?.setAttribute('aria-expanded', String(isOpen));
-    mobileMenuButton?.classList.toggle('is-open', isOpen);
-  });
-
-  // Close mobile menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!mobileMenuButton?.contains(e.target as Node) && !mobileMenu?.contains(e.target as Node)) {
-      mobileMenu?.classList.add('hidden');
-      mobileMenuButton?.setAttribute('aria-expanded', 'false');
-      mobileMenuButton?.classList.remove('is-open');
-    }
-  });
-
-  // Clear entrance animation so scroll transform can take over
-  nav?.addEventListener('animationend', () => {
-    nav.style.animation = 'none';
-  }, { once: true });
-
-  // Hide/show nav on scroll
-  let lastScrollY = 0;
-  let ticking = false;
-
-  const onScroll = () => {
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 80 && currentScrollY > lastScrollY) {
-      nav?.classList.add('nav-hidden');
-    } else {
-      nav?.classList.remove('nav-hidden');
-    }
-
-    lastScrollY = currentScrollY;
-    ticking = false;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(onScroll);
-      ticking = true;
-    }
-  }, { passive: true });
-</script>

@@ -2,153 +2,214 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Content width aligned with the fixed main navigation (Navigation.astro: left/right-3 sm:4, max-w-7xl, inner px-4 sm:px-6) */
 @utility site-container {
-  width: min(100% - 1.5rem, 80rem);
+  width: min(100% - 2.5rem, 76rem);
   margin-inline: auto;
-  padding-inline: 1rem;
-
-  @media (width >= 40rem) {
-    width: min(100% - 2rem, 80rem);
-    padding-inline: 1.5rem;
-  }
 }
 
-@theme {
-  --color-text: oklch(var(--text));
-  --color-background: oklch(var(--background));
-  --color-primary: oklch(var(--primary));
-  --color-secondary: oklch(var(--secondary));
-  --color-accent: oklch(var(--accent));
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 
-  /* Custom animations */
-  --animate-fade-up: fade-up 0.6s ease-out both;
-  --animate-fade-in: fade-in 0.5s ease-out both;
-  --animate-gradient: gradient-shift 6s ease infinite;
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
 }
 
 @layer base {
   :root {
-    --text: 13.09% 0.037 272.57;
-    --background: 94.79% 0.019 276.34;
-    --primary: 33.06% 0.14 267.9;
-    --secondary: 55% 0.17 195;
-    --accent: 58% 0.18 55;
+    color-scheme: light;
+    --text: #14171d;
+    --muted: #555c69;
+    --background: #f5f6f8;
+    --panel: #ffffff;
+    --raised: #e9ebf0;
+    --line: #dde0e6;
+    --primary: #0a5fd0;
+    --on-primary: #ffffff;
+
+    --radius-card: 1.5rem;
+    --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+
   .dark {
-    --text: 94.52% 0.02 276.95;
-    --background: 13.38% 0.032 269.08;
-    --primary: 68.99% 0.123 273.38;
-    --secondary: 68% 0.16 195;
-    --accent: 72% 0.18 55;
+    color-scheme: dark;
+    --text: #f4f5f7;
+    --muted: #a6acb8;
+    --background: #0f1115;
+    --panel: #181b21;
+    --raised: #232730;
+    --line: #2b303a;
+    --primary: #3db8f7;
+    --on-primary: #061c29;
   }
-}
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  body {
+    /* Room for the bottom navigation dock on phones */
+    padding-bottom: 5.5rem;
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (width >= 48rem) {
+      padding-bottom: 0;
+    }
   }
-}
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Mesh gradient background */
-body {
-  background-image:
-    radial-gradient(
-      ellipse 80% 60% at 15% 10%,
-      oklch(var(--primary) / 0.25) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 60% 50% at 85% 20%,
-      oklch(var(--secondary) / 0.12) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 65% 55% at 5% 70%,
-      oklch(var(--secondary) / 0.1) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 55% 55% at 90% 85%,
-      oklch(var(--accent) / 0.12) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 50% 50%,
-      oklch(var(--primary) / 0.05) 0%,
-      transparent 70%
-    );
-  background-attachment: fixed;
-}
-
-/* Gradient headings — in base layer so utilities (e.g. animate-fade-up) can override */
-@layer base {
   h1 {
-    background-image: linear-gradient(
-      135deg,
-      oklch(var(--primary)) 0%,
-      oklch(var(--secondary)) 50%,
-      oklch(var(--accent)) 75%,
-      oklch(var(--primary)) 100%
-    );
-    background-size: 250% 250%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
 
-    @media (prefers-reduced-motion: no-preference) {
-      animation: gradient-shift 8s ease infinite;
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .section-head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 99rem;
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, scale 0.2s var(--ease-spring);
+
+    &:hover {
+      background: var(--raised);
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  .btn-main {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--background);
+
+    &:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+  }
+
+  .tile {
+    padding: clamp(1.4rem, 2.6vw, 2.1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+  }
+
+  .chip {
+    padding: 0.2rem 0.8rem;
+    border-radius: 99rem;
+    background: var(--raised);
+    font-size: 0.9375rem;
+  }
+
+  /* Coloured surfaces that grow slightly as they scroll into view */
+  .grow-in {
+    @supports (animation-timeline: view()) {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
     }
   }
 }
 
-/* Performance optimizations */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Accessibility: Focus visible for keyboard navigation */
-@layer base {
-  :focus-visible {
-    outline: 2px solid oklch(var(--primary));
-    outline-offset: 2px;
+@keyframes grow-in {
+  from {
+    scale: 0.92;
   }
 }
 
-/* Reduce motion for users who prefer it */
+/* Cross-page transitions: the project image travels from the list to its page */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Theme change: the new theme opens as a circle from the toggle (ThemeToggle.astro) */
+.theme-switching {
+  * {
+    view-transition-name: none !important;
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

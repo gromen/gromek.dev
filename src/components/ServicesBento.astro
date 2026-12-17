@@ -1,0 +1,309 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/utils';
+import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import { getWorkImage } from '../utils/caseStudies';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { help, techStack } = getTranslations(locale);
+const servicesHref = getLocalizedPath(locale, locale === 'pl' ? '/uslugi' : '/services');
+const slots = ['9:00', '10:30', '12:00', '14:30', '16:00', '17:30'];
+---
+
+<section class="section" id="uslugi" aria-labelledby="help-heading">
+  <div class="site-container">
+    <div class="section-head"><h2 id="help-heading">{help.heading}</h2></div>
+    <div class="bento">
+      <article class="tile half">
+        <h3>{help.web.title}</h3>
+        <p>{help.web.text}</p>
+        <div class="demo">
+          <div class="windows" aria-hidden="true">
+            {(['salme', 'cos-wiecej-niz-pasja'] as const).map((id) => (
+              <Image src={getWorkImage(id, 'desktop')} alt="" widths={[320, 480, 800]} sizes="(width < 48rem) 58vw, 22rem" />
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article class="tile half">
+        <h3>{help.ads.title}</h3>
+        <p>{help.ads.text}</p>
+        <div class="demo">
+          <div class="ad">
+            <span class="text-muted">{help.ads.label}</span>
+            <strong>{help.ads.headline}</strong>
+            <span>{help.ads.body}</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile two-thirds">
+        <h3>{help.automation.title}</h3>
+        <p>{help.automation.text}</p>
+        <div class="demo booking" data-booking data-booked={help.automation.booked} data-confirmed={help.automation.confirmed}>
+          <fieldset>
+            <legend>{help.automation.legend}</legend>
+            <div class="slots">
+              {slots.map((slot) => <button type="button" aria-pressed="false">{slot}</button>)}
+            </div>
+          </fieldset>
+          <output>
+            <strong>{help.automation.calendar}</strong>
+            <span>{help.automation.empty}</span>
+          </output>
+        </div>
+      </article>
+
+      <article class="tile third">
+        <h3>{help.tech.title}</h3>
+        <p>{help.tech.text}</p>
+        <ul class="demo skills">
+          {techStack.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </article>
+    </div>
+    <a class="btn more" href={servicesHref} data-cta="home-services">{help.more}</a>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    gap: 1rem;
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(6, 1fr);
+
+      .half {
+        grid-column: span 3;
+      }
+
+      .two-thirds {
+        grid-column: span 4;
+      }
+
+      .third {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .more {
+    margin-top: 2rem;
+  }
+
+  .tile {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+    overflow: clip;
+
+    /* Soft light that follows the pointer */
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: radial-gradient(
+        24rem circle at var(--x, 50%) var(--y, 0%),
+        color-mix(in srgb, var(--primary) 17%, transparent),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    > p {
+      max-width: 32rem;
+      color: var(--muted);
+    }
+
+    @media (hover: hover) {
+      &:hover::before {
+        opacity: 1;
+      }
+
+      &:hover .windows img {
+        &:first-child {
+          transform: translate(-1%, -5%) rotate(-1.5deg);
+        }
+
+        &:last-child {
+          transform: translate(1%, -5%) rotate(1.5deg);
+        }
+      }
+    }
+  }
+
+  .demo {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .windows {
+    position: relative;
+    height: 13rem;
+
+    img {
+      position: absolute;
+      width: 62%;
+      height: auto;
+      border-radius: 0.6rem;
+      box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.3);
+      transition: transform 0.6s var(--ease-spring);
+
+      &:first-child {
+        top: 1.5rem;
+        left: 0;
+      }
+
+      &:last-child {
+        top: 3.75rem;
+        right: 0;
+      }
+    }
+  }
+
+  .ad {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 1rem;
+    background: var(--background);
+    line-height: 1.4;
+
+    strong {
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+  }
+
+  .booking {
+    display: grid;
+    gap: 1rem;
+
+    @media (width >= 60rem) {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    :global(html:not(.js)) & {
+      display: none;
+    }
+
+    legend {
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    button {
+      min-height: 2.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--background);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: border-color 0.2s;
+
+      &:hover {
+        border-color: var(--primary);
+      }
+
+      &[aria-pressed='true'] {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: var(--on-primary);
+        font-weight: 600;
+      }
+    }
+
+    output {
+      display: grid;
+      align-content: center;
+      min-height: 6.3rem;
+      padding: 1rem 1.15rem;
+      border-radius: 1rem;
+      background: var(--raised);
+      line-height: 1.4;
+
+      strong {
+        font-weight: 600;
+      }
+
+      span {
+        color: var(--muted);
+      }
+
+      &.pop {
+        animation: pop 0.45s var(--ease-spring);
+      }
+    }
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 99rem;
+      background: var(--background);
+      font-weight: 500;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0.95);
+    }
+
+    60% {
+      transform: scale(1.02);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.bento .tile').forEach((tile) => {
+    tile.addEventListener('pointermove', (event) => {
+      const box = tile.getBoundingClientRect();
+      tile.style.setProperty('--x', `${event.clientX - box.x}px`);
+      tile.style.setProperty('--y', `${event.clientY - box.y}px`);
+    });
+  });
+
+  const booking = document.querySelector<HTMLElement>('[data-booking]');
+  const output = booking?.querySelector('output');
+  const title = output?.querySelector('strong');
+  const note = output?.querySelector('span');
+
+  if (booking && output && title && note) {
+    const slots = [...booking.querySelectorAll('button')];
+    slots.forEach((slot) => {
+      slot.addEventListener('click', () => {
+        slots.forEach((other) => other.setAttribute('aria-pressed', String(other === slot)));
+        title.textContent = `${booking.dataset.booked}, ${slot.textContent}`;
+        note.textContent = booking.dataset.confirmed ?? '';
+        output.classList.remove('pop');
+        requestAnimationFrame(() => output.classList.add('pop'));
+      });
+    });
+  }
+</script>

@@ -1,11 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Navigation from './Navigation.astro';
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import CaseStudyTeasers from './CaseStudyTeasers.astro';
+import ContactBox from './ContactBox.astro';
 import Footer from './Footer.astro';
-import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import Navigation from './Navigation.astro';
+import WorkStage from './WorkStage.astro';
+import { getLocalizedPath, getTranslations, nbsp } from '../i18n/utils';
 import type { Locale } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCaseStudyPath, getWorkImage } from '../utils/caseStudies';
 
 interface Props {
   entry: CollectionEntry<'caseStudies'>;
@@ -16,149 +21,219 @@ const { entry, locale } = Astro.props;
 const { data } = entry;
 const isPl = locale === 'pl';
 const t = getTranslations(locale);
+const tidy = (text: string) => (isPl ? nbsp(text) : text);
 
-const project = (await getCollection('projects')).find((p) => p.id === data.projectSlug);
-const image = project?.data.image;
-const url = project?.data.url;
-
-const industry = isPl ? data.industry : data.industryEn;
-const location = isPl ? data.location : data.locationEn;
-const challenge = isPl ? data.challenge : data.challengeEn;
-const solution = isPl ? data.solution : data.solutionEn;
-const results = isPl ? data.results : data.resultsEn;
+const url = (await getEntry('projects', data.projectSlug))?.data.url;
 const summary = isPl ? data.summary : data.summaryEn;
 
-const title = `${data.client} — ${t.caseStudies.titleSuffix}`;
-const portfolioHref = getLocalizedPath(locale, '/portfolio');
-const contactHref = getLocalizedPath(locale, isPl ? '/kontakt' : '/contact');
-const screenshotAlt = isPl
-  ? `Zrzut ekranu strony ${data.client}`
-  : `Screenshot of the ${data.client} website`;
-const ogImage = image ? new URL(image, 'https://gromek.dev').href : undefined;
-const currentPath = getLocalizedPath(locale, isPl ? `/realizacje/${entry.id}` : `/case-studies/${entry.id}`);
+const ogImage = await getImage({
+  src: getWorkImage(entry.id, 'desktop'),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpg',
+});
+
+const facts = [
+  { label: t.caseStudies.industry, value: isPl ? data.industry : data.industryEn },
+  ...(data.wip ? [{ label: 'Status', value: t.caseStudies.wip }] : []),
+];
 
 const sections = [
-  { id: 'challenge', heading: t.caseStudies.challenge, items: challenge },
-  { id: 'solution', heading: t.caseStudies.solution, items: solution },
-  { id: 'result', heading: t.caseStudies.result, items: results },
+  { id: 'challenge', heading: t.caseStudies.challenge, items: isPl ? data.challenge : data.challengeEn },
+  { id: 'solution', heading: t.caseStudies.solution, items: isPl ? data.solution : data.solutionEn },
 ];
+const results = isPl ? data.results : data.resultsEn;
 ---
 
-<BaseLayout title={title} description={summary} locale={locale} ogImage={ogImage} ogImageAlt={image ? screenshotAlt : undefined}>
-  <Navigation locale={locale} currentPath={currentPath} />
-  <main id="main-content" class="flex-1 site-container [&>*]:max-w-4xl py-12">
-    <a
-      href={portfolioHref}
-      class="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-secondary rounded-sm mb-8"
-    >
-      <span aria-hidden="true">←</span>
-      {t.caseStudies.backToPortfolio}
-    </a>
+<BaseLayout
+  title={`${data.client} — ${t.caseStudies.titleSuffix}`}
+  description={summary}
+  locale={locale}
+  ogImage={new URL(ogImage.src, Astro.site).href}
+  ogImageAlt={isPl ? `Zrzut ekranu strony ${data.client}` : `Screenshot of the ${data.client} website`}
+>
+  <Navigation locale={locale} currentPath={getCaseStudyPath(locale, entry.id)} />
+  <main id="main-content" class="site-container flex-1 pt-10 md:pt-16">
+    <a class="back" href={getLocalizedPath(locale, '/portfolio')}>{t.caseStudies.backToPortfolio}</a>
 
-    <header class="mb-10">
-      <p class="text-sm font-semibold uppercase tracking-wide text-primary mb-2">{t.caseStudies.kicker}</p>
-      <h1 class="text-4xl md:text-5xl font-bold text-text mb-4">
-        {data.client}
-        {data.wip && (
-          <span class="align-middle ml-2 px-2 py-1 text-xs font-bold bg-amber-400 text-amber-900 rounded-md uppercase tracking-wide">
-            {t.caseStudies.wip}
-          </span>
+    <header>
+      <h1>{data.client}</h1>
+      <div class="lead">
+        <p>{tidy(summary)}</p>
+        {url && (
+          <a class="btn btn-main" href={url} target="_blank" rel="noopener noreferrer" data-cta={`case-study-visit-${entry.id}`}>
+            {t.caseStudies.visitSite}
+            <span class="sr-only">{new URL(url).hostname} ({t.common.newTab})</span>
+          </a>
         )}
-      </h1>
-      <p class="text-lg md:text-xl text-text/70 mb-6">{summary}</p>
-
-      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div>
-          <dt class="text-sm text-text/60">{t.caseStudies.client}</dt>
-          <dd class="font-medium text-text">{data.client}</dd>
-        </div>
-        <div>
-          <dt class="text-sm text-text/60">{t.caseStudies.industry}</dt>
-          <dd class="font-medium text-text">{industry}</dd>
-        </div>
-        {location && (
-          <div>
-            <dt class="text-sm text-text/60">{t.caseStudies.location}</dt>
-            <dd class="font-medium text-text">{location}</dd>
-          </div>
-        )}
-      </dl>
-
-      {url && (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 font-medium text-primary hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-secondary rounded-sm"
-        >
-          {t.caseStudies.visitSite}: {new URL(url).hostname}
-          <span aria-hidden="true">↗</span>
-          <span class="sr-only">({t.common.newTab})</span>
-        </a>
-      )}
+      </div>
     </header>
 
-    {image && (
-      <img
-        src={image}
-        alt={screenshotAlt}
-        width="800"
-        height="450"
-        class="w-full h-auto rounded-lg shadow-md mb-12 aspect-video object-cover object-top"
-        fetchpriority="high"
-      />
-    )}
+    <WorkStage entry={entry} locale={locale} wide priority />
 
-    {sections.map((s) => (
-      <section class="mb-10" aria-labelledby={`cs-${s.id}`}>
-        <h2 id={`cs-${s.id}`} class="text-2xl md:text-3xl font-bold text-text mb-4">{s.heading}</h2>
-        {s.id === 'result' ? (
-          <ul class="list-disc pl-6 space-y-2 text-text/80 text-lg">
-            {s.items.map((item) => <li>{item}</li>)}
-          </ul>
-        ) : (
-          <div class="space-y-4 text-text/80 text-lg leading-relaxed">
-            {s.items.map((item) => <p>{item}</p>)}
-          </div>
-        )}
+    <dl>
+      {facts.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+      <div>
+        <dt>{t.caseStudies.technologies}</dt>
+        <dd>{data.technologies.join(', ')}</dd>
+      </div>
+    </dl>
 
-        {s.id === 'result' && data.metrics.length > 0 && (
-          <div class="mt-8">
-            <h3 class="text-xl font-bold text-text mb-4">{t.caseStudies.metricsHeading}</h3>
-            <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 list-none p-0">
-              {data.metrics.map((m) => (
-                <li class="rounded-lg bg-text/5 border border-text/10 p-4 text-center">
-                  <p class="text-3xl font-bold text-primary">{m.value}</p>
-                  <p class="text-sm text-text/70 mt-1">{isPl ? m.label : m.labelEn}</p>
-                </li>
-              ))}
-            </ul>
-            <p class="mt-3 text-sm text-text/60">{t.caseStudies.metricsNote}</p>
-          </div>
-        )}
+    {sections.map(({ id, heading, items }) => (
+      <section class="row" aria-labelledby={`cs-${id}`}>
+        <h2 id={`cs-${id}`}>{heading}</h2>
+        <div class="prose">{items.map((item) => <p>{tidy(item)}</p>)}</div>
       </section>
     ))}
 
-    <section class="mb-12" aria-labelledby="cs-tech">
-      <h2 id="cs-tech" class="text-lg font-bold text-text mb-3">{t.caseStudies.technologies}</h2>
-      <ul class="flex flex-wrap gap-2 list-none p-0">
-        {data.technologies.map((tech) => (
-          <li class="px-3 py-1 text-sm font-medium bg-text/10 text-text/80 rounded-full">{tech}</li>
-        ))}
-      </ul>
+    <section class="row" aria-labelledby="cs-result">
+      <h2 id="cs-result">{t.caseStudies.result}</h2>
+      <div>
+        <ul class="results">{results.map((item) => <li>{tidy(item)}</li>)}</ul>
+        {data.metrics.length > 0 && (
+          <div class="metrics">
+            <h3>{t.caseStudies.metricsHeading}</h3>
+            <dl>
+              {data.metrics.map((metric) => (
+                <div>
+                  <dt>{isPl ? metric.label : metric.labelEn}</dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="text-muted">{t.caseStudies.metricsNote}</p>
+          </div>
+        )}
+      </div>
     </section>
 
-    <section class="rounded-lg bg-primary/10 border border-primary/30 p-6 md:p-10 text-center" aria-labelledby="cs-cta">
-      <h2 id="cs-cta" class="text-2xl md:text-3xl font-bold text-text mb-3">{t.caseStudies.ctaHeading}</h2>
-      <p class="text-text/80 mb-6 max-w-xl mx-auto">{t.caseStudies.ctaText}</p>
-      <a
-        href={contactHref}
-        data-cta="case-study-consultation"
-        class="inline-block px-6 py-3 rounded-lg bg-primary text-background font-semibold hover:opacity-90 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-      >
-        {t.caseStudies.ctaButton}
-      </a>
+    <section class="more" aria-labelledby="cs-next">
+      <div class="section-head"><h2 id="cs-next">{t.caseStudies.next}</h2></div>
+      <CaseStudyTeasers locale={locale} exclude={entry.id} />
     </section>
+
+    <ContactBox locale={locale} ctaId="case-study" heading={t.caseStudies.ctaHeading} text={t.caseStudies.ctaText} />
   </main>
   <Footer locale={locale} />
 </BaseLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  header {
+    margin-block: 1.25rem clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lead {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+
+    p {
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      line-height: 1.5;
+    }
+
+    @media (width >= 60rem) {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+  }
+
+  main > dl {
+    margin-top: 2rem;
+
+    > div {
+      max-width: 30rem;
+    }
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    font-weight: 500;
+  }
+
+  .row {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+
+    @media (width >= 60rem) {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+
+      > h2 {
+        position: sticky;
+        top: 7rem;
+        align-self: start;
+      }
+    }
+  }
+
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .results li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.4;
+
+    &:first-child {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  .metrics {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+
+    > dl > div {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    dd {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .more {
+    margin-top: clamp(5rem, 10vw, 9rem);
+  }
+</style>
